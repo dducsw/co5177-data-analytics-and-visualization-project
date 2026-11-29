@@ -1,0 +1,42 @@
+\section{Kết luận \& Hướng phát triển}
+
+\begin{frame}{Đúc kết phương pháp luận xuyên suốt 3 miền dữ liệu}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{\small 1. Chia tập theo cơ chế phát sinh rò rỉ}
+        \scriptsize
+        \begin{itemize}
+          \item \textbf{Tabular:} \textit{Temporal Split} chống \textit{look-ahead bias} và phản ánh đúng độ trôi dạt ngưỡng tháng 7.
+          \item \textbf{Text:} \textit{StratifiedGroupKFold} cô lập 18 cụm bài gần trùng; kiểm chứng thêm độ bền khi cô lập tác giả.
+          \item \textbf{Image:} Kiểm tra mã băm \textit{MD5} phát hiện nhiễm chéo và xác định ranh giới nhập nhằng nhãn.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{\small 2. Đánh đổi đa mục tiêu thay vì 1 chỉ số đơn}
+        \scriptsize
+        \begin{itemize}
+          \item \textbf{Độ chính xác vs Tài nguyên:} \texttt{ResNet-18 FT} (93,90\%, 3,42 ms) cân bằng hơn \texttt{ViT-B/16} (94,87\%, 11,20 ms); \texttt{Emb + LinearSVC} chạy CPU chỉ mất 7,31s.
+          \item \textbf{Hiệu năng vs Công bằng:} Can thiệp ngưỡng cân bằng FPR theo tuổi nhưng phải đánh đổi TPR và đối mặt \textit{proxy leakage}.
+          \item \textbf{Khả năng giải thích:} Feature Importance, Margin và Grad-CAM giúp định vị đúng nguyên nhân lỗi.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Hạn chế khách quan \& Hướng phát triển}
+  \scriptsize
+  \begin{table}
+    \centering
+    \begin{tabularx}{\linewidth}{l X X}
+      \toprule
+      \textbf{Miền} & \textbf{Hạn chế hiện tại} & \textbf{Hướng mở rộng} \\
+      \midrule
+      \textbf{Tabular} & Dữ liệu \texttt{Base.csv} sinh tổng hợp bằng CTGAN với thiên lệch tiêm có chủ đích; ngưỡng cố định bị co FPR theo tháng. & Kiểm chứng trên các biến thể \textit{Variant I--V}; triển khai hiệu chỉnh ngưỡng động định kỳ và luồng eKYC cho nhóm rủi ro cao. \\[6pt]
+      \textbf{Text} & Thu thập từ 1 tòa soạn theo hạn mức cân bằng lớp (dễ gặp \textit{prior shift} khi triển khai thực tế). & Mở rộng đa nguồn báo chí; thử nghiệm \texttt{PhoBERT} và chuyển sang phân loại đa nhãn (\textit{multi-label}) cho tin liên ngành. \\[6pt]
+      \textbf{Image} & Sai số tập trung ở các cặp cảnh quan đồng xuất hiện tự nhiên (\textit{glacier--mountain}, \textit{buildings--street}). & Kết hợp đa kiến trúc (\textit{Ensemble} CNN + ViT + CLIP tận dụng 50,8\% sai số bổ trợ) hoặc gán nhãn đa chủ đề. \\
+      \bottomrule
+    \end{tabularx}
+  \end{table}
+\end{frame}

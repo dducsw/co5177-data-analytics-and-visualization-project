@@ -1,0 +1,121 @@
+\section{Dữ liệu ảnh: Phân loại cảnh quan tự nhiên (Intel)}
+
+\begin{frame}{Image: EDA thị giác chỉ ra 2 cặp cảnh quan giao thoa mạnh}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \centering
+      \includegraphics[max width=\linewidth, max height=0.54\textheight, keepaspectratio]{image/c25_f0.png}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \centering
+      \includegraphics[max width=\linewidth, max height=0.40\textheight, keepaspectratio]{image/c28_f0.png}
+      \vspace{2pt}
+      \scriptsize
+      \begin{itemize}
+        \item \textbf{17.034 ảnh RGB}, 6 lớp cân bằng (11.928 Train / 2.106 Val / 3.000 Test).
+        \item \textbf{Kiểm tra MD5:} 0 ảnh hỏng, phát hiện 3 cặp trùng chéo tập (0,10\%) nằm đúng ở 2 cặp biên mờ.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \takeaway{t-SNE từ histogram màu chỉ tách rõ \textit{forest}; \textit{glacier--mountain} và \textit{buildings--street} chồng lấn mạnh, đòi hỏi học cấu trúc không gian.}
+\end{frame}
+
+\begin{frame}{Image: Thiết kế thực nghiệm 4 trục \& Chuẩn hóa đầu vào}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \scriptsize
+      \begin{block}{\small 4 trục đối chiếu trên cùng tập Test (3.000 ảnh)}
+        \begin{enumerate}
+          \item \textbf{From Scratch:} \texttt{SimpleBaselineCNN} (0,42M), \texttt{ResNet-18 Scratch} (11,18M) -- chuẩn \texttt{150x150}.
+          \item \textbf{Transfer Learning (CNN):} \texttt{ResNet-18 Linear Probe} (3.078 params) vs \texttt{Fine-tune layer4} (8,40M) -- chuẩn ImageNet \texttt{224x224}.
+          \item \textbf{Vision Transformer \& VLM:} \texttt{ViT-B/16 Fine-tune} (14,18M) vs \texttt{CLIP ViT-B/32 Zero-shot} (Basic \& Prompt Ensemble).
+          \item \textbf{Traditional ML trên Embedding:} Trích 512-d từ ResNet-18 đóng băng + \texttt{LinearSVC} / \texttt{LogReg} trên CPU.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \centering
+      \includegraphics[max width=\linewidth, max height=0.48\textheight, keepaspectratio]{image/c36_f0.png}
+      \vspace{2pt}
+      {\scriptsize\textit{Augmentation: RandomResizedCrop, H-Flip, ColorJitter, Rotation nhẹ (không dùng V-Flip để giữ đường chân trời).}}
+    \end{column}
+  \end{columns}
+  \takeaway{Khớp chuẩn phân giải ImageNet \texttt{224x224} giúp \texttt{ResNet-18} đóng băng tăng gần 3 điểm \% so với \texttt{150x150} (89,87\% vs 86,97\%).}
+\end{frame}
+
+\begin{frame}{Image: Học chuyển giao hội tụ vượt trội so với huấn luyện từ đầu}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \centering
+      {\scriptsize\textbf{Huấn luyện từ đầu (\texttt{ResNet-18 Scratch}, 12 epochs)}}\\[2pt]
+      \includegraphics[max width=\linewidth, max height=0.52\textheight, keepaspectratio]{image/c46_f1.png}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \centering
+      {\scriptsize\textbf{Pretrained Fine-tune (\texttt{ResNet-18 FT}, 6 epochs)}}\\[2pt]
+      \includegraphics[max width=\linewidth, max height=0.52\textheight, keepaspectratio]{image/c48_f1.png}
+    \end{column}
+  \end{columns}
+  \takeaway{\texttt{ResNet-18 FT} đạt 91,26\% ngay epoch 1 và 94,06\% ở epoch 6 (439s), nhanh hơn và cao hơn hẳn \texttt{Scratch} (89,93\% sau 12 epochs, 578s).}
+\end{frame}
+
+\begin{frame}{Image: Đánh đổi rõ rệt giữa Độ chính xác, Độ trễ và Tài nguyên}
+  \scriptsize
+  \begin{table}
+    \centering
+    \resizebox{\linewidth}{!}{%
+    \begin{tabular}{l r r r c c}
+      \toprule
+      \textbf{Mô hình} & \textbf{Train (s)} & \textbf{VRAM (MB)} & \textbf{Latency (ms)} & \textbf{Test Acc (\%)} & \textbf{Macro-F1 (\%)} \\
+      \midrule
+      \textbf{ViT-B/16 (Fine-tune)} & 1.262,8 & 2.276,6 & 11,20 & \textbf{94,87} & \textbf{94,98} \\
+      \textbf{ResNet-18 (Fine-tune)} & 439,2 & 753,4 & 3,42 & 93,90 & 93,99 \\
+      CLIP ViT-B/32 (Ensemble) & 0,0 & 1.441,4 & 5,17 & 93,43 & 93,58 \\
+      ResNet-18 Emb + LinearSVC (CPU) & \textbf{7,31} & CPU & -- & 90,83 & 91,01 \\
+      ResNet-18 (Linear Probe) & 391,7 & 606,9 & 3,00 & 89,87 & 90,02 \\
+      ResNet-18 (Scratch) & 577,9 & 909,3 & 2,02 & 89,40 & 89,50 \\
+      SimpleBaselineCNN & 458,3 & 1.048,2 & \textbf{1,76} & 85,80 & 85,87 \\
+      \bottomrule
+    \end{tabular}%
+    }
+  \end{table}
+
+  \centering
+  \includegraphics[max width=0.84\linewidth, max height=0.34\textheight, keepaspectratio]{image/c53_f0.png}
+\end{frame}
+
+\begin{frame}{Image: Sai số bổ trợ -- CLIP Zero-shot sửa đúng 50,8\% ca sai của CNN}
+  \centering
+  \includegraphics[max width=0.96\linewidth, max height=0.50\textheight, keepaspectratio]{image/c55_f0.png}
+  \vspace{2pt}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \scriptsize
+      \begin{itemize}
+        \item \textbf{Thế mạnh từng họ:} \texttt{ViT-B/16 FT} dẫn đầu 4 lớp (\textit{forest} 99,68\%, \textit{buildings} 94,87\%, \textit{mountain} 91,22\%, \textit{glacier} 90,93\%); \texttt{CLIP} dẫn đầu \textit{sea} (98,63\%) \& \textit{street} (95,25\%).
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \scriptsize
+      \begin{itemize}
+        \item \textbf{Trên 183 ca sai của ResNet-18 FT:} \texttt{ViT} sửa đúng \textbf{43,7\%} (80 ca, McNemar $p = 0,0144$); \texttt{CLIP} sửa đúng \textbf{50,8\%} (93 ca, $p = 0,3580$, tương đương thống kê với CNN fine-tune).
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Image: Grad-CAM xác nhận vùng chú ý đúng \& cơ chế thất bại ở vùng biên}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \centering
+      {\scriptsize\textbf{Mẫu dự đoán đúng (6 lớp cảnh quan)}}\\[2pt]
+      \includegraphics[max width=\linewidth, max height=0.50\textheight, keepaspectratio]{image/c60_f0.png}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \centering
+      {\scriptsize\textbf{Cơ chế thất bại (4 cặp lỗi phổ biến)}}\\[2pt]
+      \includegraphics[max width=\linewidth, max height=0.50\textheight, keepaspectratio]{image/c72_f0.png}
+    \end{column}
+  \end{columns}
+  \takeaway{Mô hình tập trung đúng đối tượng ngữ nghĩa, nhưng thất bại khi đa đối tượng đồng xuất hiện (núi phủ tuyết dày, phố hẹp nhiều mặt tiền nhà).}
+\end{frame}

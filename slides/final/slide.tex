@@ -1,0 +1,47 @@
+\documentclass[aspectratio=169]{beamer}
+\usepackage{hcmut-slide}
+
+% --- Metadata ---
+\title[CO5177 -- Group 6]{%
+  \vspace*{0.7cm}\\
+  \textbf{CO5177 -- NỀN TẢNG LẬP TRÌNH CHO}\\
+  \textbf{PHÂN TÍCH VÀ TRỰC QUAN DỮ LIỆU}%
+}
+\subtitle{Báo cáo Bài tập lớn tổng hợp (Tabular -- Text -- Image) -- Nhóm 6}
+
+\author[Nhóm 6 -- CO5177]{%
+  \textbf{GVHD:} TS. Lê Thành Sách\\[4pt]
+  \textbf{SVTH:} Lê Đình Đức (2310774) \;--\;\; Nguyễn Văn Công Thành (2313133)%
+}
+
+\institute[HCMUT]{%
+  Khoa Khoa học và Kỹ thuật Máy tính\\
+  Trường Đại học Bách khoa -- ĐHQG-HCM%
+}
+
+\date[HK 261 -- 2026]{Lớp CH01 -- Học kỳ 1, Năm học 2026--2027}
+
+\begin{document}
+
+% Trang bìa (FrontBackground.pdf -> tự chuyển sang Background.pdf)
+\makefrontpage
+
+% Mục lục tổng quan
+\begin{frame}{Nội dung trình bày}
+  \tableofcontents
+\end{frame}
+
+% Kiến trúc 1 - 3 - 1: Tổng quan -> 3 Trụ cột dữ liệu -> Tổng kết liên miền
+\input{sections/01_overview.tex}
+\input{sections/02_tabular.tex}
+\input{sections/03_text.tex}
+\input{sections/04_image.tex}
+\input{sections/05_conclusion.tex}
+
+% Trang kết thúc
+\makeendpage
+  {\textbf{Nhóm 6 -- Lớp CH01 -- CO5177}\\[4pt]
+   \small\texttt{github.com/dducsw/co5177-data-analytics-and-visualization-project}}
+  {\texttt{duc.ledinh@hcmut.edu.vn} \;|\; \texttt{thanh.nguyen2313133@hcmut.edu.vn}}
+
+\end{document}
