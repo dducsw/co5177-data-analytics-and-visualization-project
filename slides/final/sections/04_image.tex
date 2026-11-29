@@ -22,25 +22,30 @@
 
 \begin{frame}{Image: Thiết kế thực nghiệm 4 trục \& Chuẩn hóa đầu vào}
   \begin{columns}[T]
-    \begin{column}{0.54\textwidth}
+    \begin{column}{0.56\textwidth}
       \scriptsize
-      \begin{block}{\small 4 trục đối chiếu trên cùng tập Test (3.000 ảnh)}
-        \begin{enumerate}
-          \item \textbf{From Scratch:} \texttt{SimpleBaselineCNN} (0,42M), \texttt{ResNet-18 Scratch} (11,18M) -- chuẩn \texttt{150x150}.
-          \item \textbf{Transfer Learning (CNN):} \texttt{ResNet-18 Linear Probe} (3.078 params) vs \texttt{Fine-tune layer4} (8,40M) -- chuẩn ImageNet \texttt{224x224}.
-          \item \textbf{Vision Transformer \& VLM:} \texttt{ViT-B/16 Fine-tune} (14,18M) vs \texttt{CLIP ViT-B/32 Zero-shot} (Basic \& Prompt Ensemble).
-          \item \textbf{Traditional ML trên Embedding:} Trích 512-d từ ResNet-18 đóng băng + \texttt{LinearSVC} / \texttt{LogReg} trên CPU.
-        \end{enumerate}
-      \end{block}
+      \begin{table}
+        \centering
+        \begin{tabularx}{\linewidth}{l X c}
+          \toprule
+          \textbf{Trục đối chiếu} & \textbf{Mô hình (tham số huấn luyện)} & \textbf{Đầu vào} \\
+          \midrule
+          1. From Scratch & \texttt{SimpleCNN} (0,42M), \texttt{ResNet-18} (11,18M) & \texttt{150x150} \\[4pt]
+          2. Transfer CNN & \texttt{ResNet-18} Linear (3,1k) vs FT \texttt{layer4} (8,4M) & \texttt{224x224} \\[4pt]
+          3. ViT \& VLM & \texttt{ViT-B/16 FT} (14,2M) vs \texttt{CLIP ViT-B/32} Zero-shot & \texttt{224x224} \\[4pt]
+          4. Emb + ML & 512-d \texttt{ResNet-18} đóng băng + \texttt{LinearSVC} (CPU) & \texttt{224x224} \\
+          \bottomrule
+        \end{tabularx}
+      \end{table}
     \end{column}
-    \begin{column}{0.44\textwidth}
+    \begin{column}{0.42\textwidth}
       \centering
       \includegraphics[max width=\linewidth, max height=0.48\textheight, keepaspectratio]{image/c36_f0.png}
       \vspace{2pt}
-      {\scriptsize\textit{Augmentation: RandomResizedCrop, H-Flip, ColorJitter, Rotation nhẹ (không dùng V-Flip để giữ đường chân trời).}}
+      {\scriptsize\textit{Augmentation: RandomResizedCrop, H-Flip, ColorJitter, Rotation nhẹ (bỏ V-Flip để giữ đường chân trời).}\par}
     \end{column}
   \end{columns}
-  \takeaway{Khớp chuẩn phân giải ImageNet \texttt{224x224} giúp \texttt{ResNet-18} đóng băng tăng gần 3 điểm \% so với \texttt{150x150} (89,87\% vs 86,97\%).}
+  \takeaway{Khớp chuẩn phân giải ImageNet \texttt{224x224} giúp \texttt{ResNet-18} đóng băng tăng gần 3 điểm \% Test Acc so với \texttt{150x150} (89,87\% vs 86,97\%).}
 \end{frame}
 
 \begin{frame}{Image: Học chuyển giao hội tụ vượt trội so với huấn luyện từ đầu}
@@ -56,43 +61,50 @@
       \includegraphics[max width=\linewidth, max height=0.52\textheight, keepaspectratio]{image/c48_f1.png}
     \end{column}
   \end{columns}
-  \takeaway{\texttt{ResNet-18 FT} đạt 91,26\% ngay epoch 1 và 94,06\% ở epoch 6 (439s), nhanh hơn và cao hơn hẳn \texttt{Scratch} (89,93\% sau 12 epochs, 578s).}
+  \takeaway{\texttt{ResNet-18 FT} đạt \textbf{Val Acc 91,26\%} ngay epoch 1 và \textbf{94,06\%} ở epoch 6 (439s), nhanh và cao hơn hẳn \texttt{Scratch} (89,93\% Val Acc sau 12 epochs, 578s).}
 \end{frame}
 
 \begin{frame}{Image: Đánh đổi rõ rệt giữa Độ chính xác, Độ trễ và Tài nguyên}
-  \scriptsize
-  \begin{table}
-    \centering
-    \resizebox{\linewidth}{!}{%
-    \begin{tabular}{l r r r c c}
-      \toprule
-      \textbf{Mô hình} & \textbf{Train (s)} & \textbf{VRAM (MB)} & \textbf{Latency (ms)} & \textbf{Test Acc (\%)} & \textbf{Macro-F1 (\%)} \\
-      \midrule
-      \textbf{ViT-B/16 (Fine-tune)} & 1.262,8 & 2.276,6 & 11,20 & \textbf{94,87} & \textbf{94,98} \\
-      \textbf{ResNet-18 (Fine-tune)} & 439,2 & 753,4 & 3,42 & 93,90 & 93,99 \\
-      CLIP ViT-B/32 (Ensemble) & 0,0 & 1.441,4 & 5,17 & 93,43 & 93,58 \\
-      ResNet-18 Emb + LinearSVC (CPU) & \textbf{7,31} & CPU & -- & 90,83 & 91,01 \\
-      ResNet-18 (Linear Probe) & 391,7 & 606,9 & 3,00 & 89,87 & 90,02 \\
-      ResNet-18 (Scratch) & 577,9 & 909,3 & 2,02 & 89,40 & 89,50 \\
-      SimpleBaselineCNN & 458,3 & 1.048,2 & \textbf{1,76} & 85,80 & 85,87 \\
-      \bottomrule
-    \end{tabular}%
-    }
-  \end{table}
-
-  \centering
-  \includegraphics[max width=0.84\linewidth, max height=0.34\textheight, keepaspectratio]{image/c53_f0.png}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \scriptsize
+      \begin{table}
+        \centering
+        \resizebox{\linewidth}{!}{%
+        \begin{tabular}{l r r r c}
+          \toprule
+          \textbf{Mô hình} & \textbf{Train (s)} & \textbf{VRAM} & \textbf{Lat. (ms)} & \textbf{Test Acc (\%)} \\
+          \midrule
+          \textbf{ViT-B/16 (FT)} & 1.262,8 & 2.277 MB & 11,20 & \textbf{94,87} \\
+          \textbf{ResNet-18 (FT)} & 439,2 & 753 MB & 3,42 & 93,90 \\
+          CLIP ViT-B/32 (Ens.) & 0,0 & 1.441 MB & 5,17 & 93,43 \\
+          Emb + LinearSVC & \textbf{7,31} & CPU & -- & 90,83 \\
+          ResNet-18 (Linear) & 391,7 & 607 MB & 3,00 & 89,87 \\
+          ResNet-18 (Scratch) & 577,9 & 909 MB & 2,02 & 89,40 \\
+          SimpleBaselineCNN & 458,3 & 1.048 MB & \textbf{1,76} & 85,80 \\
+          \bottomrule
+        \end{tabular}%
+        }
+      \end{table}
+      \vspace{2pt}
+      {\scriptsize\textcolor{BKGray}{\textit{Ghi chú: Macro-F1 xấp xỉ Test Acc (94,98\% cho ViT-B/16, 93,99\% cho ResNet-18 FT). Biểu đồ phải gồm thêm CLIP Basic (93,03\%) và bỏ mô hình CPU.}}\par}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \centering
+      \includegraphics[max width=\linewidth, max height=0.66\textheight, keepaspectratio]{image_tradeoff_scatter.png}
+    \end{column}
+  \end{columns}
 \end{frame}
 
-\begin{frame}{Image: Sai số bổ trợ -- CLIP Zero-shot sửa đúng 50,8\% ca sai của CNN}
+\begin{frame}{Image: CLIP Zero-shot sửa đúng 50,8\% ca sai của ResNet-18 FT}
   \centering
-  \includegraphics[max width=0.96\linewidth, max height=0.50\textheight, keepaspectratio]{image/c55_f0.png}
+  \includegraphics[max width=0.96\linewidth, max height=0.52\textheight, keepaspectratio]{image/c55_f0.png}
   \vspace{2pt}
   \begin{columns}[T]
     \begin{column}{0.49\textwidth}
       \scriptsize
       \begin{itemize}
-        \item \textbf{Thế mạnh từng họ:} \texttt{ViT-B/16 FT} dẫn đầu 4 lớp (\textit{forest} 99,68\%, \textit{buildings} 94,87\%, \textit{mountain} 91,22\%, \textit{glacier} 90,93\%); \texttt{CLIP} dẫn đầu \textit{sea} (98,63\%) \& \textit{street} (95,25\%).
+        \item \textbf{Theo F1 từng lớp:} \texttt{ViT-B/16 FT} dẫn đầu 4 lớp (\textit{forest} 99,68\%, \textit{buildings} 94,87\%, \textit{mountain} 91,22\%, \textit{glacier} 90,93\%); \texttt{CLIP} dẫn đầu \textit{sea} (98,63\%) \& \textit{street} (95,25\%).
       \end{itemize}
     \end{column}
     \begin{column}{0.49\textwidth}
@@ -104,18 +116,18 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}{Image: Grad-CAM xác nhận vùng chú ý đúng \& cơ chế thất bại ở vùng biên}
+\begin{frame}{Image: Grad-CAM minh họa vùng chú ý đúng và lỗi đa đối tượng}
   \begin{columns}[T]
-    \begin{column}{0.49\textwidth}
+    \begin{column}{0.44\textwidth}
       \centering
-      {\scriptsize\textbf{Mẫu dự đoán đúng (6 lớp cảnh quan)}}\\[2pt]
-      \includegraphics[max width=\linewidth, max height=0.50\textheight, keepaspectratio]{image/c60_f0.png}
+      {\scriptsize\textbf{Dự đoán đúng tiêu biểu (\textit{buildings}, \textit{forest})}}\\[3pt]
+      \includegraphics[max width=\linewidth, max height=0.54\textheight, keepaspectratio]{image_gradcam_correct_2rows.png}
     \end{column}
-    \begin{column}{0.49\textwidth}
+    \begin{column}{0.54\textwidth}
       \centering
-      {\scriptsize\textbf{Cơ chế thất bại (4 cặp lỗi phổ biến)}}\\[2pt]
-      \includegraphics[max width=\linewidth, max height=0.50\textheight, keepaspectratio]{image/c72_f0.png}
+      {\scriptsize\textbf{Cơ chế thất bại điển hình (\textit{glacier/mountain}, \textit{street/buildings})}}\\[3pt]
+      \includegraphics[max width=\linewidth, max height=0.54\textheight, keepaspectratio]{image_gradcam_fail_2rows.png}
     \end{column}
   \end{columns}
-  \takeaway{Mô hình tập trung đúng đối tượng ngữ nghĩa, nhưng thất bại khi đa đối tượng đồng xuất hiện (núi phủ tuyết dày, phố hẹp nhiều mặt tiền nhà).}
+  \takeaway{Grad-CAM xác nhận mô hình chú ý đúng đối tượng ngữ nghĩa, nhưng thất bại khi nhiều đối tượng đồng xuất hiện (núi phủ tuyết, phố hẹp nhiều mặt tiền nhà).}
 \end{frame}

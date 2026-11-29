@@ -15,7 +15,7 @@
       \end{itemize}
     \end{column}
   \end{columns}
-  \takeaway{Độ dài bài viết có hiệu ứng rất nhỏ ($\eta^2 = 0,020$); phân tách chủ đề phụ thuộc vào từ vựng chuyên ngành, không phải độ dài.}
+  \takeaway{Cô lập 18 cụm bản tin lặp định kỳ (nổi bật 125 tin giá vàng) trước khi chia tập giúp chặn rò rỉ dữ liệu giữa Train và Test.}
 \end{frame}
 
 \begin{frame}{Text: Chuẩn hóa tiếng Việt \& Pipeline TF-IDF chống rò rỉ}
@@ -23,20 +23,18 @@
     \begin{column}{0.49\textwidth}
       \begin{block}{\small Chuẩn hóa văn bản tiếng Việt}
         \scriptsize
-        \begin{enumerate}
-          \item \textbf{Unicode NFC:} Xử lý 193 bài chứa ký tự NFD ($193 \rightarrow 0$).
-          \item \textbf{Thống nhất dấu thanh kiểu mới:} Chuẩn hóa 94.955 từ (\textit{hoà $\rightarrow$ hòa, thuỷ $\rightarrow$ thủy}).
-          \item \textbf{Tách từ ghép (\texttt{underthesea}):} Rút gọn từ 1.075 âm tiết xuống 737 token/bài; bảo toàn thực thể (\textit{ngân\_hàng\_nhà\_nước}).
-        \end{enumerate}
+        \begin{itemize}
+          \item \textbf{Unicode NFC \& Dấu thanh mới:} Xử lý 193 bài NFD; chuẩn hóa 94.955 từ (\textit{hoà $\rightarrow$ hòa}).
+          \item \textbf{Tách từ (\texttt{underthesea}):} 1.075 âm tiết $\rightarrow$ 737 token/bài; giữ thực thể (\textit{ngân\_hàng\_nhà\_nước}).
+        \end{itemize}
       \end{block}
     \end{column}
     \begin{column}{0.49\textwidth}
-      \begin{block}{\small Biểu diễn TF-IDF \& Tìm kiếm lưới}
+      \begin{block}{\small Biểu diễn TF-IDF \& 5-Fold GroupCV}
         \scriptsize
         \begin{itemize}
-          \item Đóng gói trong \texttt{Pipeline} Scikit-learn, chỉ \texttt{fit} trên từng fold huấn luyện.
-          \item Dùng \texttt{sublinear\_tf=True} giảm nhiễu lặp sapo (9,8\% bài) và chuẩn hóa $L_2$.
-          \item \textbf{5-Fold GridSearchCV} theo \texttt{dup\_group} trên 3 họ mô hình: \texttt{MultinomialNB}, \texttt{LogisticRegression}, \texttt{LinearSVC}.
+          \item Độ dài ít phân tách ($\eta^2 = 0,020$) $\rightarrow$ dùng TF-IDF (\texttt{sublinear\_tf}, $L_2$) \texttt{fit} riêng từng fold.
+          \item \textbf{GridSearchCV} theo \texttt{dup\_group} cho \texttt{MultinomialNB}, \texttt{LogReg}, \texttt{LinearSVC}.
         \end{itemize}
       \end{block}
     \end{column}
@@ -44,11 +42,11 @@
 
   \vspace{4pt}
   \centering
-  \includegraphics[max width=0.82\linewidth, max height=0.33\textheight, keepaspectratio]{text/c43_f0.png}
+  \includegraphics[max width=0.90\linewidth, max height=0.44\textheight, keepaspectratio]{text/c43_f0.png}
 \end{frame}
 
-\begin{frame}{Text: LinearSVC đạt Test Macro-F1 = 0,9668 trên tập Test độc lập}
-  \scriptsize
+\begin{frame}{Text: LinearSVC dẫn đầu với Test Macro-F1 = 0,9668}
+  \footnotesize
   \begin{table}
     \centering
     \resizebox{\linewidth}{!}{%
@@ -64,18 +62,25 @@
     }
   \end{table}
 
+  \vspace{6pt}
   \begin{columns}[T]
-    \begin{column}{0.52\textwidth}
-      \centering
-      \includegraphics[max width=\linewidth, max height=0.42\textheight, keepaspectratio]{text/c46_f0.png}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{\small So sánh giữa các mô hình}
+        \footnotesize
+        \begin{itemize}
+          \item \texttt{LinearSVC} phân loại đúng \textbf{1.031/1.067 bài} (96,63\%), vượt \texttt{MultinomialNB} +4,6 điểm \%.
+          \item \textbf{McNemar} (\texttt{LinearSVC} vs \texttt{LogReg}): $p = 0,118 > 0,05$ (chênh lệch 7 bài chưa có ý nghĩa thống kê ở mức 5\%).
+        \end{itemize}
+      \end{block}
     \end{column}
-    \begin{column}{0.46\textwidth}
-      \scriptsize
-      \begin{itemize}
-        \item \texttt{LinearSVC} phân loại đúng \textbf{1.031/1.067 bài} (96,63\%), vượt \texttt{MultinomialNB} +4,6 điểm \%.
-        \item \textbf{Kiểm định McNemar} (\texttt{LinearSVC} vs \texttt{LogReg}): $p = 0,118 > 0,05$ (chênh lệch 7 bài chưa đạt ý nghĩa thống kê 5\%).
-        \item Chuyên mục \textit{Thế giới} đạt F1 cao nhất (\textbf{0,995}, Recall 1,000).
-      \end{itemize}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{\small Độ ổn định theo chuyên mục}
+        \footnotesize
+        \begin{itemize}
+          \item Kết quả CV và Test bám sát nhau (0,9582 vs 0,9668), cho thấy không có hiện tượng quá khớp.
+          \item Chuyên mục \textit{Thế giới} đạt F1 cao nhất (\textbf{0,995}, Recall 1,000) nhờ từ vựng quốc tế đặc thù.
+        \end{itemize}
+      \end{block}
     \end{column}
   \end{columns}
 \end{frame}
@@ -98,15 +103,15 @@
   \vspace{4pt}
   \begin{columns}[T]
     \begin{column}{0.49\textwidth}
-      \begin{block}{\small Không phụ thuộc bài lặp}
+      \begin{block}{\small Tác động bài gần trùng: không đáng kể}
         \scriptsize
-        Loại bỏ hoàn toàn bản tin gần trùng chỉ làm Macro-F1 giảm \textbf{0,0057} $\rightarrow$ hiệu năng cao là thực chất.
+        Loại bỏ hoàn toàn bản tin gần trùng chỉ làm Macro-F1 giảm \textbf{0,0057} ($0,9668 \rightarrow 0,9611$), xác nhận mô hình không phụ thuộc bản tin lặp.
       \end{block}
     \end{column}
     \begin{column}{0.49\textwidth}
-      \begin{block}{\small Hiểu đúng tác động của tác giả}
+      \begin{block}{\small Tác động tác giả: giảm 0,106 F1}
         \scriptsize
-        Khi cô lập phóng viên chuyên trách mảng ngách, F1 vẫn giữ mức \textbf{~0,852}, chứng tỏ mô hình học chủ đề chứ không chỉ học văn phong.
+        Cô lập phóng viên chuyên trách làm F1 giảm còn $\approx \mathbf{0,852}$ ($\pm 0,103$), phản ánh phân công chuyên mục theo tác giả nhưng mô hình vẫn giữ năng lực nhận diện chủ đề.
       \end{block}
     \end{column}
   \end{columns}
@@ -115,21 +120,17 @@
 \begin{frame}{Text: 63,9\% ca sai rơi vào vùng biên mờ liên ngành}
   \centering
   \includegraphics[max width=0.96\linewidth, max height=0.52\textheight, keepaspectratio]{text/c47_f0.png}
-  \vspace{2pt}
+  \vspace{4pt}
   \begin{columns}[T]
     \begin{column}{0.49\textwidth}
-      \scriptsize
-      \textbf{Phân bố 36 ca sai của LinearSVC:}
-      \begin{itemize}
-        \item \textit{Chứng khoán $\rightarrow$ Tài chính}: 10 bài; \textit{Thị trường $\rightarrow$ BĐS}: 7 bài; \textit{BĐS $\rightarrow$ Tài chính}: 5 bài.
-      \end{itemize}
+      \begin{beamercolorbox}[rounded=true,wd=\linewidth,sep=4pt]{block body}
+        {\scriptsize\textcolor{BKTemplate}{\textbf{3 cặp nhầm chính (36 ca sai LinearSVC):}} \textit{Chứng khoán $\rightarrow$ Tài chính} (10), \textit{Thị trường $\rightarrow$ BĐS} (7), \textit{BĐS $\rightarrow$ Tài chính} (5).\par}
+      \end{beamercolorbox}
     \end{column}
     \begin{column}{0.49\textwidth}
-      \scriptsize
-      \textbf{Phân tích biên quyết định (\textit{Margin}):}
-      \begin{itemize}
-        \item \textbf{23/36 ca (63,9\%)} có margin $< 0,5$ do bài báo mang tính liên ngành (VD: nghĩa vụ tài chính đất đai, giá vật liệu xây dựng).
-      \end{itemize}
+      \begin{beamercolorbox}[rounded=true,wd=\linewidth,sep=4pt]{block body}
+        {\scriptsize\textcolor{BKTemplate}{\textbf{Phân tích Margin:}} \textbf{23/36 ca (63,9\%)} có margin $< 0,5$ do tin liên ngành (VD: nghĩa vụ tài chính đất đai, giá vật liệu xây dựng).\par}
+      \end{beamercolorbox}
     \end{column}
   \end{columns}
 \end{frame}

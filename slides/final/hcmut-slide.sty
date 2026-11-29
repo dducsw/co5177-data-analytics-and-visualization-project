@@ -25,39 +25,40 @@
 \RequirePackage[T5]{fontenc}
 \RequirePackage[english,vietnamese]{babel}
 
-% Math & symbols
-\RequirePackage{amsmath,amssymb,amsfonts,mathtools,nicefrac,dsfont}
-\newcommand{\mathbi}[1]{\boldsymbol{#1}}
+% Math & symbols (icomma fixes decimal comma spacing in Vietnamese math mode)
+\RequirePackage{amsmath,amssymb,amsfonts,mathtools,icomma}
 
 % Tables & layout
-\RequirePackage{booktabs,array,multicol,multirow,tabularx,siunitx,colortbl}
+\RequirePackage{booktabs,array,tabularx}
 
 % Graphics & figures
 \RequirePackage{graphicx}
 \RequirePackage[export]{adjustbox}
-\RequirePackage{subcaption}
 \RequirePackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usetikzlibrary{arrows.meta,positioning}
 \RequirePackage{url}
 
-% Reuse high-resolution figures directly from reports/final/figures/
+% Reuse slide-optimized figures first, then fallback to reports/final/figures/
 \graphicspath{{images/}{figures/}{../../reports/final/figures/}}
 
-% Compact footnote size for citations/notes on slides
-\renewcommand{\footnotesize}{\tiny}
+% Keep nested list font size consistent when inside \scriptsize blocks
+\setbeamerfont{itemize/enumerate subbody}{size=\scriptsize}
+\setbeamerfont{itemize/enumerate subsubbody}{size=\scriptsize}
 
-% Highlight current section in TOC at the beginning of each section
+% Highlight current section in TOC starting from Section 2 (avoids duplicate TOC after slide 2)
 \AtBeginSection[]{%
-  \begin{frame}{Nội dung trình bày}
-    \tableofcontents[currentsection]
-  \end{frame}
+  \ifnum\value{section}>1
+    \begin{frame}{Nội dung trình bày}
+      \tableofcontents[currentsection]
+    \end{frame}
+  \fi
 }
 
-% Compact takeaway callout strip
+% Compact takeaway callout strip (with explicit \par inside \scriptsize group for proper line spacing)
 \newcommand{\takeaway}[1]{%
   \vspace{3pt}
   \begin{beamercolorbox}[rounded=true,wd=\textwidth,sep=4pt]{block body}
-    {\scriptsize\textcolor{BKTemplate}{\textbf{Nhận định:}} #1}
+    {\scriptsize\textcolor{BKTemplate}{\textbf{Nhận định:}} #1\par}
   \end{beamercolorbox}
 }
 

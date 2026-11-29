@@ -29,18 +29,18 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}{Khung phương pháp luận thống nhất xuyên suốt 3 miền}
+\begin{frame}{Quy trình thực nghiệm chung trên 3 miền dữ liệu}
   \begin{center}
     \begin{tikzpicture}[
-      node distance=0.55cm,
+      node distance=0.35cm,
       box/.style={rectangle, rounded corners=4pt, draw=BKTemplate, fill=BKLight,
-                  text width=2.85cm, align=center, minimum height=1.65cm, font=\scriptsize},
+                  text width=3.05cm, align=center, minimum height=2.05cm, font=\scriptsize},
       arr/.style={-{Stealth[length=6pt]}, thick, color=BKTemplate}
     ]
-      \node[box] (eda) {\textbf{1. EDA Định lượng}\\[3pt]Đặt giả thuyết rủi ro, phát hiện MNAR, gần trùng, cặp lớp giao thoa};
-      \node[box, right=of eda] (split) {\textbf{2. Anti-Leakage Split}\\[3pt]Chia tập sát vận hành: Temporal, GroupKFold, kiểm tra MD5};
-      \node[box, right=of split] (model) {\textbf{3. Đối chiếu Mô hình}\\[3pt]Baseline $\rightarrow$ Mô hình mở rộng / Pretrained / Zero-shot};
-      \node[box, right=of model] (eval) {\textbf{4. Kiểm định \& Diễn giải}\\[3pt]Bootstrap, McNemar, Ablation, Fairness, Grad-CAM};
+      \node[box] (eda) {\textbf{1. EDA Định lượng}\\[4pt]Khám phá phân phối, phát hiện MNAR, bài gần trùng và cặp lớp giao thoa};
+      \node[box, right=of eda] (split) {\textbf{2. Chia tập chống rò rỉ}\\[4pt]Thiết kế sát vận hành: \mbox{Temporal}, \mbox{GroupKFold}, kiểm tra MD5};
+      \node[box, right=of split] (model) {\textbf{3. Đối chiếu Mô hình}\\[4pt]Baseline $\rightarrow$ Mô hình mở rộng, Pretrained và Zero-shot};
+      \node[box, right=of model] (eval) {\textbf{4. Kiểm định \& Diễn giải}\\[4pt]Bootstrap, \mbox{McNemar}, Ablation, Fairness và \mbox{Grad-CAM}};
       \draw[arr] (eda) -- (split);
       \draw[arr] (split) -- (model);
       \draw[arr] (model) -- (eval);
@@ -63,7 +63,7 @@
         \scriptsize
         \begin{itemize}
           \item Mọi tham số tiền xử lý chỉ \texttt{fit} trên tập Train.
-          \item Mọi kết luận và bảng số liệu đối chiếu trực tiếp từ notebook thực nghiệm.
+          \item Cố định random seed, chạy đa seed (Tabular) và kiểm định thống kê Bootstrap/\mbox{McNemar}.
         \end{itemize}
       \end{block}
     \end{column}

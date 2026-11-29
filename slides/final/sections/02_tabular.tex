@@ -88,13 +88,13 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}{Tabular: Đường cong ROC, PR và Ma trận nhầm lẫn trên Test tháng 7}
+\begin{frame}{Tabular: Ngưỡng khóa tháng 6 giữ FPR tháng 7 ở 4,22\%}
   \centering
-  \includegraphics[max width=0.98\linewidth, max height=0.55\textheight, keepaspectratio]{tabular/c84_f0.png}
-  \takeaway{Ngưỡng khóa từ tháng 6 (0,0478) giữ FPR thực tế tháng 7 ở \textbf{4,22\%} ($\le 5\%$ ngân sách rủi ro) nhờ độ ổn định xếp hạng của LightGBM.}
+  \includegraphics[max width=0.98\linewidth, max height=0.62\textheight, keepaspectratio]{tabular_roc_cm_lgbm.png}
+  \takeaway{Khóa ngưỡng 0,0478 trên tập Val tháng 6 giữ FPR thực tế tháng 7 ở \textbf{4,22\%} ($\le 5\%$ ngân sách rủi ro), phát hiện 793/1.428 ca gian lận.}
 \end{frame}
 
-\begin{frame}{Tabular: Đặc trưng tạo từ EDA đóng góp trực tiếp vào Top Gain}
+\begin{frame}{Tabular: Biến hành vi dẫn đầu Gain \& Ablation MNAR}
   \begin{columns}[T]
     \begin{column}{0.56\textwidth}
       \centering
@@ -103,11 +103,11 @@
     \begin{column}{0.42\textwidth}
       \scriptsize
       \begin{itemize}
-        \item \textbf{Top 3 Gain toàn hệ thống:}
+        \item \textbf{Top Gain của LightGBM (3 seeds):}
           \begin{enumerate}
-            \item \texttt{housing\_status} (17,99\%)
-            \item \texttt{credit\_risk\_score} (8,73\%)
-            \item \texttt{limit\_per\_income} (7,61\% -- \textit{tạo từ EDA})
+            \item \texttt{housing\_status} ($\approx$13,9\%)
+            \item \texttt{device\_os} ($\approx$8,5\%)
+            \item \texttt{credit\_risk\_score} ($\approx$5,5\%) \& \texttt{name\_email\_similarity} ($\approx$5,3\%)
           \end{enumerate}
         \item \textbf{Kiểm chứng Ablation (bỏ 6 cột khuyết \& cờ):}
           \begin{itemize}
@@ -117,7 +117,7 @@
       \end{itemize}
     \end{column}
   \end{columns}
-  \takeaway{Vòng lặp EDA $\rightarrow$ Feature Engineering được kiểm chứng định lượng cả bằng Feature Importance lẫn Ablation Study.}
+  \takeaway{Dù nhóm đặc trưng gốc dẫn đầu Gain tổng thể, Ablation Study xác nhận 6 cột khuyết MNAR \& cờ \texttt{\_flag} đóng góp trực tiếp +3,5 điểm \% TPR@FPR5\%.}
 \end{frame}
 
 \begin{frame}{Tabular: Thiên lệch theo tuổi \& Hiện tượng Proxy Leakage}
