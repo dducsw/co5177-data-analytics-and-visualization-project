@@ -1,0 +1,52 @@
+\documentclass[aspectratio=169]{beamer}
+\usepackage{hcmut-slide}
+
+% --- Metadata (Cập nhật theo từng bài thuyết trình) ---
+\title[CO5177 -- Group 6]{%
+  \vspace*{0.8cm}\\
+  \textbf{CO5177 -- NỀN TẢNG LẬP TRÌNH CHO}\\
+  \textbf{PHÂN TÍCH VÀ TRỰC QUAN DỮ LIỆU}%
+}
+\subtitle{Báo cáo Bài tập lớn -- Nhóm 6}
+
+\author[Nhóm 6 -- CO5177]{%
+  \textbf{GVHD:} TS. Lê Thành Sách\\[4pt]
+  \textbf{SVTH:} Lê Đình Đức (2310774) \;--\;\; Nguyễn Văn Công Thành (2313133)%
+}
+
+\institute[HCMUT]{%
+  Khoa Khoa học và Kỹ thuật Máy tính\\
+  Trường Đại học Bách khoa -- ĐHQG-HCM%
+}
+
+\date[HK 261 -- 2026]{Học kỳ 1, Năm học 2026--2027}
+
+\begin{document}
+
+% Trang bìa (dùng FrontBackground.pdf, sau đó tự chuyển sang Background.pdf)
+\makefrontpage
+
+% Mục lục tổng quan
+\begin{frame}{Nội dung trình bày}
+  \tableofcontents
+\end{frame}
+
+% Các phần nội dung tách rời theo module
+\input{sections/01_introduction.tex}
+\input{sections/02_eda.tex}
+\input{sections/03_methodology.tex}
+\input{sections/04_experiments.tex}
+\input{sections/05_conclusion.tex}
+
+% Tài liệu tham khảo (bỏ chú thích khi có trích dẫn trong slide)
+% \begin{frame}[allowframebreaks]{Tài liệu tham khảo}
+%   \bibliographystyle{plain}
+%   \bibliography{refs/references}
+% \end{frame}
+
+% Trang kết thúc
+\makeendpage
+  {Nhóm 6 -- Lớp CH01 -- CO5177}
+  {\texttt{duc.ledinh@hcmut.edu.vn} \;|\; \texttt{thanh.nguyen2313133@hcmut.edu.vn}}
+
+\end{document}
