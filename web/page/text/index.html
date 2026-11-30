@@ -250,16 +250,44 @@
                         </p>
                         <div class="figure-grid">
                             <figure class="figure-card">
+                                <img src="../../assets/figures/text/c10_f0.png" alt="Phân bố số lượng bài theo chuyên mục và tháng xuất bản" loading="lazy">
+                                <figcaption><strong>Phân bố ngữ liệu &amp; thời gian:</strong> Cân bằng tuyệt đối 1.000 bài/chuyên mục và phân bổ đều theo tháng (11/2025 – 11/2026).</figcaption>
+                            </figure>
+                            <figure class="figure-card">
+                                <img src="../../assets/figures/text/c11_f0.png" alt="Phân bố độ dài thân bài theo chuyên mục" loading="lazy">
+                                <figcaption><strong>Phân bố độ dài văn bản:</strong> Khác biệt độ dài giữa 5 chuyên mục có ý nghĩa thống kê (Kruskal-Wallis H = 105,7).</figcaption>
+                            </figure>
+                            <figure class="figure-card">
                                 <img src="../../assets/figures/text/c14_f0.png" alt="Phân bố độ tương đồng Cosine giữa các cặp bài viết" loading="lazy">
                                 <figcaption><strong>Phát hiện bài gần trùng:</strong> Cosine trung bình chỉ 0,137 (p99 = 0,385), giúp tách lọc chính xác 248 bài thuộc 18 nhóm bản tin lặp.</figcaption>
                             </figure>
                             <figure class="figure-card">
-                                <img src="../../assets/figures/text/c30_f0.png" alt="Ma trận tương đồng giữa 5 chuyên mục và Top Bigram" loading="lazy">
-                                <figcaption><strong>Tương đồng chuyên mục:</strong> <em>Thị trường – Tài chính</em> (0,775) giao thoa mạnh nhất; <em>Bất động sản – Thế giới</em> (0,531) tách biệt rõ nhất.</figcaption>
+                                <img src="../../assets/figures/text/c20_f0.png" alt="Top 20 từ xuất hiện nhiều nhất trong tập dữ liệu" loading="lazy">
+                                <figcaption><strong>Tần suất từ phổ biến:</strong> Stopwords chiếm 28,8% tổng token, là căn cứ thử nghiệm cả giữ và lọc stopwords trong GridSearchCV.</figcaption>
                             </figure>
                             <figure class="figure-card figure-wide">
                                 <img src="../../assets/figures/text/c25_f0.png" alt="Từ khóa đặc trưng theo Log-odds Z-score" loading="lazy">
                                 <figcaption><strong>Từ khóa đặc trưng (Log-odds Z-score):</strong> Mỗi chuyên mục sở hữu cụm từ vựng chuyên ngành riêng biệt, dù chuỗi tin giá vàng đẩy từ <em>vàng, mua, bán</em> lên cao ở mục Tài chính.</figcaption>
+                            </figure>
+                            <figure class="figure-card">
+                                <img src="../../assets/figures/text/c30_f0.png" alt="Ma trận tương đồng Cosine giữa 5 chuyên mục" loading="lazy">
+                                <figcaption><strong>Tương đồng chuyên mục:</strong> <em>Thị trường – Tài chính</em> (0,775) giao thoa mạnh nhất; <em>Bất động sản – Thế giới</em> (0,531) tách biệt rõ nhất.</figcaption>
+                            </figure>
+                            <figure class="figure-card">
+                                <img src="../../assets/figures/text/c30_f1.png" alt="Top cụm từ Bigram nổi bật theo từng chuyên mục" loading="lazy">
+                                <figcaption><strong>Top Bigram theo chuyên mục:</strong> Các cụm từ ghép đặc thù cho thấy lý do n-gram (1,2) giúp <code>LinearSVC</code> cải thiện độ phân tách.</figcaption>
+                            </figure>
+                            <figure class="figure-card">
+                                <img src="../../assets/figures/text/c33_f0.png" alt="Tỷ lệ bài viết chứa đặc trưng số và thực thể theo chuyên mục" loading="lazy">
+                                <figcaption><strong>Mật độ số liệu &amp; thực thể:</strong> 92,3% bài <em>Chứng khoán</em> chứa mã 3 chữ hoa, trong khi <em>Tài chính</em> và <em>Chứng khoán</em> có mật độ số liệu cao nhất.</figcaption>
+                            </figure>
+                            <figure class="figure-card">
+                                <img src="../../assets/figures/text/c36_f0.png" alt="Phân bố chuyên mục của 10 tác giả viết nhiều nhất" loading="lazy">
+                                <figcaption><strong>Phân tích rò rỉ tác giả:</strong> 10 tác giả đầu viết 46,5% tổng số bài và chuyên trách rất sâu theo từng chuyên mục riêng biệt.</figcaption>
+                            </figure>
+                            <figure class="figure-card figure-wide">
+                                <img src="../../assets/figures/text/c39_f0.png" alt="Phân bố tập Train và Test sau StratifiedGroupKFold" loading="lazy">
+                                <figcaption><strong>Chia tập StratifiedGroupKFold:</strong> 3.933 bài Train/Val (78,66%) và 1.067 bài Test (21,34%) đảm bảo 0 nhóm gần trùng bị lọt chéo giữa hai tập.</figcaption>
                             </figure>
                         </div>
                     </div>
@@ -316,12 +344,16 @@
 
                         <div class="figure-grid">
                             <figure class="figure-card">
-                                <img src="../../assets/figures/text/c46_f0.png" alt="So sánh Macro-F1 trên tập Test" loading="lazy">
+                                <img src="../../assets/figures/text/c43_f0.png" alt="Đường cong 5-Fold Cross-Validation theo siêu tham số điều hòa" loading="lazy">
+                                <figcaption><strong>Tối ưu siêu tham số (5-Fold Group CV):</strong> Khảo sát độ nhạy của <code>C</code> và <code>alpha</code> để chọn cấu hình tối ưu mà không chạm vào tập Test.</figcaption>
+                            </figure>
+                            <figure class="figure-card">
+                                <img src="../../assets/figures/text/c46_f0.png" alt="So sánh Macro-F1 và Accuracy trên tập Test" loading="lazy">
                                 <figcaption><strong>Đối chiếu Test Set:</strong> Hai mô hình tuyến tính vượt trội MultinomialNB (+4,0 đến +4,6 điểm % Macro-F1).</figcaption>
                             </figure>
                             <figure class="figure-card figure-wide">
                                 <img src="../../assets/figures/text/c47_f0.png" alt="Ma trận nhầm lẫn của 3 mô hình trên tập Test" loading="lazy">
-                                <figcaption><strong>Ma trận nhầm lẫn (1.067 bài):</strong> Chuyên mục <em>Thế giới</em> đạt F1 = 0,995 (Recall 1,000); phần lớn nhầm lẫn xảy ra giữa <em>Chứng khoán → Tài chính</em> (10 bài) và <em>Thị trường → Bất động sản</em> (7 bài).</figcaption>
+                                <figcaption><strong>Ma trận nhầm lẫn (1.067 bài):</strong> Chuyên mục <em>Thế giới</em> đạt F1 = 0,995 (Recall 1,000, chỉ 2 bài bị nhầm sang); phần lớn nhầm lẫn xảy ra giữa <em>Chứng khoán → Tài chính</em> (10 bài) và <em>Thị trường → Bất động sản</em> (7 bài).</figcaption>
                             </figure>
                         </div>
                     </div>
