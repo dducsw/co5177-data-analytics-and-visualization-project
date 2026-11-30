@@ -104,7 +104,7 @@ Biến mục tiêu \texttt{fraud\_bool} (\Cref{fig:tab_imbalance}) chỉ ghi nh�
 \paragraph{b) Mất cân bằng nhân khẩu học kép (Demographic Imbalance):}
 Hiện tượng mất cân bằng kép xoay quanh thuộc tính độ tuổi diễn ra đồng thời trên hai khía cạnh đại diện và rủi ro nền:
 
-Về quy mô đại diện nhóm (Group Representation Imbalance), nhóm khách hàng trẻ tuổi ($\le 50$ tuổi) chiếm đại đa số tuyệt đối (khoảng 77\%--80\% tổng lượng đơn nộp), trong khi nhóm người lớn tuổi ($> 50$ tuổi) chỉ là nhóm thiểu số (chiếm khoảng 20\%--23\%).
+Về quy mô đại diện nhóm (Group Representation Imbalance), nhóm khách hàng trẻ tuổi ($< 50$ tuổi) chiếm đại đa số tuyệt đối (81,2\% lượng đơn trên tập huấn luyện và 86,9\% trên tập kiểm tra), trong khi nhóm người lớn tuổi ($\ge 50$ tuổi) chỉ là nhóm thiểu số (tương ứng 18,8\% và 13,1\%).
 
 Về chênh lệch tỷ lệ rủi ro nền (Prevalence Disparity), tỷ lệ gian lận nền ở nhóm người lớn tuổi cao gấp 2 đến 3 lần so với nhóm trẻ ($\sim 1,8\%$--$2,2\%$ so với $\sim 0,75\%$--$0,90\%$). Kẻ lừa đảo đánh cắp thông tin cá nhân có xu hướng tập trung mạo danh người cao tuổi vì nhóm này tích lũy điểm uy tín tín dụng tốt hơn và ít khả năng giám sát tài khoản ngân hàng số tức thời.
 
@@ -321,7 +321,7 @@ Khi một thiết bị ghi nhận từ 2 email khác nhau nộp đơn trong vòn
 
 Về độ trễ nộp đơn (\texttt{days\_since\_request}, \Cref{fig:tab_velocity_corr}): Đa số hồ sơ (hơn 91\%) được hoàn tất trong ngày đầu tiên với tỷ lệ gian lận ở mức 1,01\%. Nhóm có độ trễ từ 1 đến 5 ngày ghi nhận tỷ lệ gian lận tăng lên 1,99\% (gần gấp đôi mức trung bình).
 
-Ngoài ra, thuộc tính ngày sinh trùng email (\texttt{date\_of\_birth\_distinct\_emails\_4w}) cho thấy nhóm ít email trùng ngày sinh nhất ($\le 5$ email) có rủi ro cao hơn (1,81\%), sau đó giảm dần về 0,61\% (tương quan âm nhẹ $r = -0,043$). Xu hướng này cho thấy một số hồ sơ rủi ro cao vẫn có độ phân tán ngày sinh lớn, không tập trung ở nhóm trùng lặp cao.
+Ngoài ra, thuộc tính ngày sinh trùng email (\texttt{date\_of\_birth\_distinct\_emails\_4w}) cho thấy nhóm ít email trùng ngày sinh nhất ($\le 5$ email) có rủi ro cao hơn (1,81\%), sau đó giảm dần về 0,61\%. Xu hướng này cho thấy một số hồ sơ rủi ro cao vẫn có độ phân tán ngày sinh lớn, không tập trung ở nhóm trùng lặp cao.
 
 \subsubsection{Đặc trưng tài chính và tương tác phi tuyến}
 \begin{figure}[H]
@@ -342,7 +342,7 @@ Trái lại, việc khách hàng đã sở hữu thẻ tín dụng khác cùng n
   \label{fig:tab_interact_credit_limit}
 \end{figure}
 
-Đặc biệt, phân tích tương tác hai chiều phát hiện các cụm phi tuyến có rủi ro cao. Khi kết hợp điểm rủi ro tín dụng cao (\texttt{credit\_risk\_score > 300}) với hạn mức nộp đơn lớn trong khoảng $(1500, 2100]$ (\Cref{fig:tab_interact_credit_limit}), tỷ lệ gian lận đạt 19,62\% (82/418 hồ sơ, CI 95\% Wilson $[16,09\%; 23,69\%]$), cao gấp 19 lần mức nền. Khi kiểm chứng độc lập trên tập Validation tháng 6, ô tương tác này vẫn duy trì tỷ lệ rủi ro cao 16,05\% với hệ số tương quan hạng Spearman giữa hai tập đạt $\rho = 0,712$. Kết quả này cho thấy ngay cả các hồ sơ có điểm rủi ro tín dụng nội bộ cao (tốt) vẫn có tỷ lệ gian lận lớn khi đi kèm yêu cầu hạn mức tối đa, đòi hỏi không nên đánh giá điểm rủi ro một cách tách rời.
+Đặc biệt, phân tích tương tác hai chiều phát hiện các cụm phi tuyến có rủi ro cao. Khi kết hợp điểm rủi ro tín dụng cao (\texttt{credit\_risk\_score > 300}) với hạn mức nộp đơn lớn trong khoảng $(1500, 2100]$ (\Cref{fig:tab_interact_credit_limit}), tỷ lệ gian lận đạt 19,62\% (82/418 hồ sơ, CI 95\% Wilson $[16,09\%; 23,69\%]$), cao gấp 19 lần mức nền. Kết quả này cho thấy ngay cả các hồ sơ có điểm rủi ro tín dụng nội bộ cao (tốt) vẫn có tỷ lệ gian lận lớn khi đi kèm yêu cầu hạn mức tối đa, đòi hỏi không nên đánh giá điểm rủi ro một cách tách rời.
 
 \Cref{tab:tab_top_risk_clusters} và \Cref{tab:tab_risk_interaction_effect} tổng hợp thống kê chi tiết các phân khúc rủi ro cao nhất và cho thấy hiệu ứng tương tác phi tuyến vượt trội so với kỳ vọng cộng dồn độc lập:
 
@@ -480,7 +480,7 @@ Kết hợp 30 biến gốc còn lại (sau khi loại bỏ biến mục tiêu \
 Để ngăn chặn hoàn toàn nguy cơ rò rỉ thông tin từ Validation và Test vào tập huấn luyện, quy trình tiền xử lý được thiết kế chuyên biệt cho từng họ mô hình:
 
 \paragraph{a) Logistic Regression (Mô hình cơ sở):}
-Toàn bộ các bước được đóng gói trong một quy trình duy nhất của Scikit-learn. 36 biến số được đưa qua bước điền khuyết Simple Imputer bằng trung vị kết hợp các cờ \texttt{\_flag} và chuẩn hóa bằng Robust Scaler; 5 biến phân loại được mã hóa One-Hot qua One-Hot Encoder.
+Toàn bộ các bước được đóng gói trong một quy trình duy nhất của Scikit-learn. 37 biến số (bao gồm biến chỉ số tháng \texttt{month}) được đưa qua bước điền khuyết Simple Imputer bằng trung vị kết hợp các cờ \texttt{\_flag} và chuẩn hóa bằng Robust Scaler; 5 biến phân loại được mã hóa One-Hot qua One-Hot Encoder.
 
 Về mặt lý thuyết, Logistic Regression ước lượng xác suất hậu nghiệm thuộc lớp gian lận ($y = 1$) thông qua hàm sigmoid:
 \begin{equation}
@@ -589,11 +589,11 @@ Kết quả ở \Cref{tab:tab_bootstrap} khẳng định toàn bộ khoảng tin
 \begin{figure}[H]
   \centering
   \includegraphics[width=1.0\linewidth]{tabular/c84_f0.png}
-  \caption{Đường cong ROC (trái), Precision-Recall (giữa) và ma trận nhầm lẫn (phải) của Logistic Regression và LightGBM trên tập Test tháng 7.}
+  \caption{Đường cong ROC (trên-trái), Precision-Recall (trên-phải) và ma trận nhầm lẫn của Logistic Regression và LightGBM (hàng dưới) trên tập Test tháng 7.}
   \label{fig:tab_roc_cm}
 \end{figure}
 
-Phân tích ma trận nhầm lẫn (\Cref{fig:tab_roc_cm}, phải) tại ngưỡng vận hành đã đóng băng làm rõ sự khác biệt thực tế trong bài toán kiểm soát rủi ro ngân hàng:
+Phân tích ma trận nhầm lẫn (\Cref{fig:tab_roc_cm}, hàng dưới) tại ngưỡng vận hành đã đóng băng làm rõ sự khác biệt thực tế trong bài toán kiểm soát rủi ro ngân hàng:
 \begin{itemize}[leftmargin=*]
   \item \textbf{Khả năng phát hiện gian lận (True Positives):} Trên tổng số 1.428 ca gian lận thực tế ở tháng 7, LightGBM phát hiện thành công 793 ca (tương ứng $\text{TPR} = 55,53\%$), tăng thêm 149 ca so với mức 644 ca ($\text{TPR} = 45,10\%$) của Logistic Regression.
   \item \textbf{Kiểm soát số ca bỏ sót (False Negatives):} Số lượng hồ sơ gian lận bị bỏ sót giảm từ 784 hồ sơ (ở Logistic Regression) xuống còn 635 hồ sơ (ở LightGBM), giúp giảm 19,0\% số ca bỏ sót.

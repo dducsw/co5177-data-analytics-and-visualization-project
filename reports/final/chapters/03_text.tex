@@ -329,7 +329,7 @@ Kết quả kiểm định chéo cho thấy hai mô hình phân biệt tuyến t
 \label{subsec:text_experiments}
 
 \subsubsection{Kết quả trên tập Test độc lập và kiểm định thống kê}
-Sau khi chốt siêu tham số tốt nhất, toàn bộ ba pipeline được huấn luyện lại trên 3.933 bài Train/Val và đánh giá đúng một lần duy nhất trên tập Test độc lập (1.067 bài) kèm khoảng tin cậy 95\% Bootstrap (1.000 lần lấy mẫu phân tầng).
+Sau khi chốt siêu tham số tốt nhất, toàn bộ ba pipeline được huấn luyện lại trên 3.933 bài Train/Val và đánh giá đúng một lần duy nhất trên tập Test độc lập (1.067 bài) kèm khoảng tin cậy 95\% Bootstrap (1.000 lần lấy mẫu có hoàn lại).
 
 \begin{table}[H]
   \centering
@@ -351,7 +351,7 @@ Sau khi chốt siêu tham số tốt nhất, toàn bộ ba pipeline được hu�
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.72\linewidth]{text/c46_f0.png}
-  \caption{So sánh hiệu năng Macro-F1 trên tập Test độc lập (1.067 bài) kèm khoảng tin cậy 95\% Bootstrap của ba mô hình.}
+  \caption{So sánh hiệu năng Macro-F1 và Accuracy trên tập Test độc lập (1.067 bài) của ba mô hình.}
   \label{fig:text_test_ci}
 \end{figure}
 
@@ -385,7 +385,7 @@ Theo \Cref{tab:text_results} và \Cref{fig:text_test_ci}, \texttt{LinearSVC} d�
   \label{fig:text_cm}
 \end{figure}
 
-Xét chi tiết từng lớp ở \Cref{tab:text_perclass} và \Cref{fig:text_cm}, chuyên mục \textit{Thế giới} đạt điểm F1 cao nhất tới 0,995 (Recall 1,000, chỉ nhầm duy nhất 1 bài sang lớp này). Toàn bộ 36 ca dự đoán sai của \texttt{LinearSVC} trên tập Test tập trung chính xác vào những cặp lớp có độ tương đồng Cosine lớn nhất đã nhận diện từ bước EDA: \textit{Chứng khoán $\rightarrow$ Tài chính} (10 bài), \textit{Thị trường $\rightarrow$ Bất động sản} (7 bài), \textit{Bất động sản $\rightarrow$ Tài chính} (5 bài) và \textit{Thị trường $\rightarrow$ Tài chính} (3 bài).
+Xét chi tiết từng lớp ở \Cref{tab:text_perclass} và \Cref{fig:text_cm}, chuyên mục \textit{Thế giới} đạt điểm F1 cao nhất tới 0,995 (Recall 1,000, chỉ có 2 bài bị nhận nhầm sang lớp này). Toàn bộ 36 ca dự đoán sai của \texttt{LinearSVC} trên tập Test tập trung chính xác vào những cặp lớp có độ tương đồng Cosine lớn nhất đã nhận diện từ bước EDA: \textit{Chứng khoán $\rightarrow$ Tài chính} (10 bài), \textit{Thị trường $\rightarrow$ Bất động sản} (7 bài), \textit{Bất động sản $\rightarrow$ Tài chính} (5 bài) và \textit{Thị trường $\rightarrow$ Tài chính} (3 bài).
 
 \subsubsection{Kiểm chứng độ ổn định mô hình trước các nguồn rò rỉ}
 Để kiểm chứng tính bền vững của \texttt{LinearSVC} trước các giả thuyết rủi ro đã đặt ra ở bước khám phá dữ liệu, nhóm thực hiện ba thí nghiệm đối chứng bổ sung (\Cref{tab:text_robustness}):
