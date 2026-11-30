@@ -335,6 +335,8 @@ Ngoài ra, thuộc tính ngày sinh trùng email (\texttt{date\_of\_birth\_disti
 
 Trái lại, việc khách hàng đã sở hữu thẻ tín dụng khác cùng ngân hàng (\texttt{has\_other\_cards = 1}) đóng vai trò là yếu tố giảm rủi ro rõ rệt: tỷ lệ gian lận ở nhóm này chỉ có 0,41\%, thấp hơn gần 3 lần so với nhóm chưa có thẻ (1,20\%) do khách hàng hiện hữu đã trải qua các bước thẩm định trước đó.
 
+Từ phát hiện trên, nhóm đặt giả thuyết kiểm chứng liệu gian lận có tập trung ở những hồ sơ vừa có điểm rủi ro tín dụng nội bộ (\texttt{credit\_risk\_score}) bất thường, vừa tự đề xuất hạn mức (\texttt{proposed\_credit\_limit}) cao hay không. Để kiểm tra trực tiếp hiệu ứng kết hợp này, nhóm lập bản đồ nhiệt tỷ lệ gian lận theo tương tác hai chiều giữa hai thuộc tính trên tập huấn luyện (\Cref{fig:tab_interact_credit_limit}).
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.72\linewidth]{tabular/c52_f0.png}
@@ -382,6 +384,8 @@ Trái lại, việc khách hàng đã sở hữu thẻ tín dụng khác cùng n
   \end{tabular}%
   }
 \end{table}
+
+Bên cạnh cặp biến số tài chính, nhóm tiếp tục kiểm tra hiệu ứng tương tác giữa hai biến phân loại là tình trạng nơi ở (\texttt{housing\_status}) và hệ điều hành thiết bị (\texttt{device\_os}, vốn đã ghi nhận chênh lệch rủi ro ở nhóm \texttt{windows}) nhằm xác định các phân khúc rủi ro tập trung cao nhất (\Cref{fig:tab_interact_housing_os}).
 
 \begin{figure}[H]
   \centering
