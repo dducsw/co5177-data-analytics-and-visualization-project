@@ -1,0 +1,139 @@
+\section{Dữ liệu bảng: Phát hiện gian lận ngân hàng (BAF)}
+
+\begin{frame}{Tabular: Trôi dạt gian lận theo thời gian đòi hỏi Temporal Split}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \centering
+      \includegraphics[max width=\linewidth, max height=0.56\textheight, keepaspectratio]{tabular/c25_f0.png}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \scriptsize
+      \begin{itemize}
+        \item \textbf{Mất cân bằng cực đoan:} 1,10\% gian lận (tỷ lệ 1:89 trên 1.000.000 hồ sơ).
+        \item \textbf{Concept Drift:} Tỷ lệ gian lận tăng gần 70\% từ vùng đáy (0,88\%) lên đỉnh 1,47\% ở tháng 7.
+      \end{itemize}
+      \vspace{3pt}
+      \begin{table}
+        \centering
+        \begin{tabular}{l c r c}
+          \toprule
+          \textbf{Tập} & \textbf{Tháng} & \textbf{Số hồ sơ} & \textbf{Gian lận} \\
+          \midrule
+          Train & 0--5 & 794.989 & 1,03\% \\
+          Val & 6 & 108.168 & 1,34\% \\
+          Test & 7 & 96.843 & 1,47\% \\
+          \bottomrule
+        \end{tabular}
+      \end{table}
+    \end{column}
+  \end{columns}
+  \takeaway{Chia ngẫu nhiên (Random Split) gây \textit{look-ahead bias} và đẩy FPR thực tế tháng 7 lên \textbf{6,34\%}, vượt trần rủi ro $\le 5\%$.}
+\end{frame}
+
+\begin{frame}{Tabular: 6 thuộc tính khuyết ẩn bằng số âm mang cơ chế MNAR}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \centering
+      \includegraphics[max width=\linewidth, max height=0.58\textheight, keepaspectratio]{tabular/c31_f0.png}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \scriptsize
+      \begin{itemize}
+        \item Bề ngoài 0 giá trị \texttt{NaN}, nhưng Datasheet chỉ ra \textbf{6 cột} mã hóa khuyết bằng số âm (lên tới 73,7\% ở \texttt{intended\_balcon\_amount} và 71,5\% ở \texttt{prev\_address\_months\_count}).
+        \item Loại bỏ cột hằng số \texttt{device\_fraud\_count} (100\% bằng 0).
+        \item \textbf{Tín hiệu MNAR:} Trạng thái khuyết gắn trực tiếp với biến động tỷ lệ gian lận $\rightarrow$ điền trung vị đơn thuần sẽ làm méo phân phối.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \takeaway{Chiến lược: giữ nguyên \texttt{NaN} cho LightGBM + tạo \textbf{6 cờ \texttt{\_flag}} và \textbf{6 đặc trưng tỷ lệ} (tổng 42 đặc trưng đầu vào).}
+\end{frame}
+
+\begin{frame}{Tabular: LightGBM vượt trội Logistic Regression ($p < 0{,}001$)}
+  \scriptsize
+  \begin{table}
+    \centering
+    \begin{tabular}{l l c c c c c}
+      \toprule
+      \textbf{Nguồn / Tập} & \textbf{Mô hình} & \textbf{TPR@FPR5\%} & \textbf{TPR@ngưỡng} & \textbf{FPR} & \textbf{ROC-AUC} & \textbf{PR-AUC} \\
+      \midrule
+      Test (Tháng 7) & Logistic Regression & 0,5301 & 0,4510 & 0,0348 & 0,8868 & 0,1849 \\
+      Test (Tháng 7) & \textbf{LightGBM (3 seeds)} & \textbf{0,5798} & \textbf{0,5553} & \textbf{0,0422} & \textbf{0,8986} & \textbf{0,2173} \\
+      \midrule
+      NeurIPS 2022 & LightGBM (mốc gốc) & 0,5600 & -- & 0,0500 & -- & -- \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+
+  \vspace{2pt}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{\small Stratified Paired Bootstrap (1.000 lần)}
+        \scriptsize
+        \begin{itemize}
+          \item $\Delta$\texttt{TPR@FPR5\%}: \textbf{+0,050} $[+0,031;\; +0,068]$ ($p < 0,001$).
+          \item $\Delta$\texttt{TPR@ngưỡng}: \textbf{+0,104} $[+0,085;\; +0,123]$ ($p < 0,001$).
+          \item $\Delta$\texttt{ROC-AUC}: \textbf{+0,012} $[+0,009;\; +0,015]$ ($p < 0,001$).
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{\small Hiệu quả vận hành \& Hiệu chỉnh xác suất}
+        \scriptsize
+        \begin{itemize}
+          \item Phát hiện thêm \textbf{149 ca gian lận} (793 vs 644 trên 1.428 ca), giảm \textbf{19,0\%} số ca bỏ sót (FN).
+          \item \textbf{Brier Score:} LightGBM đạt \textbf{0,01283} (hiệu chỉnh tốt) so với 0,09944 của Logistic Regression.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Tabular: Ngưỡng khóa tháng 6 giữ FPR tháng 7 ở 4,22\%}
+  \centering
+  \includegraphics[max width=0.98\linewidth, max height=0.62\textheight, keepaspectratio]{tabular_roc_cm_lgbm.png}
+  \takeaway{Khóa ngưỡng 0,0478 trên tập Val tháng 6 giữ FPR thực tế tháng 7 ở \textbf{4,22\%} ($\le 5\%$ ngân sách rủi ro), phát hiện 793/1.428 ca gian lận.}
+\end{frame}
+
+\begin{frame}{Tabular: Biến hành vi dẫn đầu Gain \& Ablation MNAR}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \centering
+      \includegraphics[max width=\linewidth, max height=0.58\textheight, keepaspectratio]{tabular/c87_f0.png}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \scriptsize
+      \begin{itemize}
+        \item \textbf{Top Gain của LightGBM (3 seeds):}
+          \begin{enumerate}
+            \item \texttt{housing\_status} ($\approx$13,9\%)
+            \item \texttt{device\_os} ($\approx$8,5\%)
+            \item \texttt{credit\_risk\_score} ($\approx$5,5\%) \& \texttt{name\_email\_similarity} ($\approx$5,3\%)
+          \end{enumerate}
+        \item \textbf{Kiểm chứng Ablation (bỏ 6 cột khuyết \& cờ):}
+          \begin{itemize}
+            \item LightGBM giảm \textbf{3,5 điểm \%} TPR@FPR5\% ($0,5798 \rightarrow 0,5448$).
+            \item Logistic Regression giảm từ $0,5301 \rightarrow 0,5035$.
+          \end{itemize}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \takeaway{Dù nhóm đặc trưng gốc dẫn đầu Gain tổng thể, Ablation Study xác nhận 6 cột khuyết MNAR \& cờ \texttt{\_flag} đóng góp trực tiếp +3,5 điểm \% TPR@FPR5\%.}
+\end{frame}
+
+\begin{frame}{Tabular: Thiên lệch theo tuổi \& Hiện tượng Proxy Leakage}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \centering
+      \includegraphics[max width=\linewidth, max height=0.58\textheight, keepaspectratio]{tabular/c90_f0.png}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \scriptsize
+      \begin{itemize}
+        \item \textbf{Ngưỡng chung:} FPR nhóm $\ge 50$ tuổi là \textbf{10,12\%} vs nhóm $< 50$ tuổi là \textbf{3,35\%} ($\text{FPR ratio} = 0,331$).
+        \item \textbf{Ngưỡng riêng theo nhóm:} Cân bằng $\text{FPR ratio} = \mathbf{1,014}$ (4,63\% vs 4,56\%), đánh đổi giảm TPR toàn cục ($55,53\% \rightarrow 54,20\%$).
+        \item \textbf{Xóa biến tuổi (Unawareness):} FPR ratio chỉ tăng lên 0,425 vì mô hình phụ vẫn đoán được nhóm tuổi với \textbf{AUC = 0,835} (\textit{proxy leakage}).
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \takeaway{Khuyến nghị vận hành: giữ mô hình đồng nhất, kết hợp luồng xác thực bổ sung (eKYC) và giám sát công bằng định kỳ.}
+\end{frame}

@@ -1,0 +1,136 @@
+\section{Dữ liệu văn bản: Phân loại tin tức VnEconomy}
+
+\begin{frame}{Text: Tự thu thập 5.000 bài báo \& Cô lập cụm gần trùng}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \centering
+      \includegraphics[max width=\linewidth, max height=0.56\textheight, keepaspectratio]{text/c14_f0.png}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \scriptsize
+      \begin{itemize}
+        \item \textbf{Ngữ liệu tự thu thập:} 5.000 bài báo \textit{VnEconomy} (1.000 bài/lớp, 5 chuyên mục kinh tế--tài chính).
+        \item \textbf{Phát hiện bản tin lặp định kỳ:} Dùng TF-IDF 4--5 gram ký tự (ngưỡng Cosine 0,90 + tiền tố tiêu đề) cô lập \textbf{18 cụm gồm 248 bài (5,0\%)}, lớn nhất 125 bản tin giá vàng.
+        \item \textbf{StratifiedGroupKFold:} Chia \textbf{3.933 Train/Val} (78,66\%) và \textbf{1.067 Test} (21,34\%), 0 cụm giao thoa chéo tập.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \takeaway{Cô lập 18 cụm bản tin lặp định kỳ (nổi bật 125 tin giá vàng) trước khi chia tập giúp chặn rò rỉ dữ liệu giữa Train và Test.}
+\end{frame}
+
+\begin{frame}{Text: Chuẩn hóa tiếng Việt \& Pipeline TF-IDF chống rò rỉ}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{\small Chuẩn hóa văn bản tiếng Việt}
+        \scriptsize
+        \begin{itemize}
+          \item \textbf{Unicode NFC \& Dấu thanh mới:} Xử lý 193 bài NFD; chuẩn hóa 94.955 từ (\textit{hoà $\rightarrow$ hòa}).
+          \item \textbf{Tách từ (\texttt{underthesea}):} 1.075 âm tiết $\rightarrow$ 737 token/bài; giữ thực thể (\textit{ngân\_hàng\_nhà\_nước}).
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{\small Biểu diễn TF-IDF \& 5-Fold GroupCV}
+        \scriptsize
+        \begin{itemize}
+          \item Độ dài ít phân tách ($\eta^2 = 0,020$) $\rightarrow$ dùng TF-IDF (\texttt{sublinear\_tf}, $L_2$) \texttt{fit} riêng từng fold.
+          \item \textbf{GridSearchCV} theo \texttt{dup\_group} cho \texttt{MultinomialNB}, \texttt{LogReg}, \texttt{LinearSVC}.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+
+  \vspace{4pt}
+  \centering
+  \includegraphics[max width=0.90\linewidth, max height=0.44\textheight, keepaspectratio]{text/c43_f0.png}
+\end{frame}
+
+\begin{frame}{Text: LinearSVC dẫn đầu với Test Macro-F1 = 0,9668}
+  \footnotesize
+  \begin{table}
+    \centering
+    \resizebox{\linewidth}{!}{%
+    \begin{tabular}{l l c c c c}
+      \toprule
+      \textbf{Mô hình} & \textbf{Cấu hình tối ưu} & \textbf{CV Macro-F1} & \textbf{Test Acc} & \textbf{Test Macro-F1} & \textbf{CI 95\% Bootstrap} \\
+      \midrule
+      MultinomialNB & $\alpha=0,003$, $(1,2)$, bỏ SW & $0,9205 \pm 0,0037$ & 0,9203 & 0,9207 & $[0,904;\; 0,936]$ \\
+      Logistic Regression & $C=30$, $(1,1)$, giữ SW & $0,9523 \pm 0,0046$ & 0,9597 & 0,9603 & $[0,949;\; 0,971]$ \\
+      \textbf{LinearSVC} & $C=100$, $(1,2)$, bỏ SW & $\mathbf{0,9582 \pm 0,0033}$ & \textbf{0,9663} & \textbf{0,9668} & $\mathbf{[0,956;\; 0,977]}$ \\
+      \bottomrule
+    \end{tabular}%
+    }
+  \end{table}
+
+  \vspace{6pt}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{\small So sánh giữa các mô hình}
+        \footnotesize
+        \begin{itemize}
+          \item \texttt{LinearSVC} phân loại đúng \textbf{1.031/1.067 bài} (96,63\%), vượt \texttt{MultinomialNB} +4,6 điểm \%.
+          \item \textbf{McNemar} (\texttt{LinearSVC} vs \texttt{LogReg}): $p = 0,118 > 0,05$ (chênh lệch 7 bài chưa có ý nghĩa thống kê ở mức 5\%).
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{\small Độ ổn định theo chuyên mục}
+        \footnotesize
+        \begin{itemize}
+          \item Kết quả CV và Test bám sát nhau (0,9582 vs 0,9668), cho thấy không có hiện tượng quá khớp.
+          \item Chuyên mục \textit{Thế giới} đạt F1 cao nhất (\textbf{0,995}, Recall 1,000) nhờ từ vựng quốc tế đặc thù.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Text: Kiểm chứng độ ổn định trước các nguồn rò rỉ dữ liệu}
+  \scriptsize
+  \begin{table}
+    \centering
+    \begin{tabularx}{\linewidth}{l X c}
+      \toprule
+      \textbf{Thí nghiệm đối chứng} & \textbf{Thiết lập so sánh (\texttt{LinearSVC})} & \textbf{Macro-F1} \\
+      \midrule
+      1. Loại bài gần trùng (Test) & Test đầy đủ (1.067 bài) $\rightarrow$ Test độc lập (939 bài) & $0,9668 \rightarrow \mathbf{0,9611}$ \\
+      2. Bóc tách đặc trưng số (CV) & \texttt{text\_seg} (bỏ số) vs \texttt{text\_num} (\texttt{\_so\_}, \texttt{\_pct\_}) & $0,9582 \rightarrow 0,9592$ \\
+      3. Cô lập hoàn toàn tác giả (CV) & Nhóm theo \texttt{dup\_group} $\rightarrow$ Nhóm theo \texttt{author\_clean} & $0,9582 \rightarrow \mathbf{0,8519 \pm 0,1030}$ \\
+      \bottomrule
+    \end{tabularx}
+  \end{table}
+
+  \vspace{4pt}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{\small Tác động bài gần trùng: không đáng kể}
+        \scriptsize
+        Loại bỏ hoàn toàn bản tin gần trùng chỉ làm Macro-F1 giảm \textbf{0,0057} ($0,9668 \rightarrow 0,9611$), xác nhận mô hình không phụ thuộc bản tin lặp.
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{\small Tác động tác giả: giảm 0,106 F1}
+        \scriptsize
+        Cô lập phóng viên chuyên trách làm F1 giảm còn $\approx \mathbf{0,852}$ ($\pm 0,103$), phản ánh phân công chuyên mục theo tác giả nhưng mô hình vẫn giữ năng lực nhận diện chủ đề.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Text: 63,9\% ca sai rơi vào vùng biên mờ liên ngành}
+  \centering
+  \includegraphics[max width=0.96\linewidth, max height=0.52\textheight, keepaspectratio]{text/c47_f0.png}
+  \vspace{4pt}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{beamercolorbox}[rounded=true,wd=\linewidth,sep=4pt]{block body}
+        {\scriptsize\textcolor{BKTemplate}{\textbf{3 cặp nhầm chính (36 ca sai LinearSVC):}} \textit{Chứng khoán $\rightarrow$ Tài chính} (10), \textit{Thị trường $\rightarrow$ BĐS} (7), \textit{BĐS $\rightarrow$ Tài chính} (5).\par}
+      \end{beamercolorbox}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{beamercolorbox}[rounded=true,wd=\linewidth,sep=4pt]{block body}
+        {\scriptsize\textcolor{BKTemplate}{\textbf{Phân tích Margin:}} \textbf{23/36 ca (63,9\%)} có margin $< 0,5$ do tin liên ngành (VD: nghĩa vụ tài chính đất đai, giá vật liệu xây dựng).\par}
+      \end{beamercolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}

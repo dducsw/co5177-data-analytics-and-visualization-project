@@ -1,0 +1,92 @@
+% 'draft' mode can be used to speed up compilation
+\documentclass[twoside,final]{hcmut-report}
+\usepackage{codespace}
+
+% Encodings & symbols
+\usepackage{gensymb,textcomp}
+
+% Better tables
+\usepackage{array,longtable,multicol,multirow,siunitx,tabularx}
+
+% Better lists
+\usepackage{enumitem}
+
+% Graphics
+\usepackage{caption,float}
+\usepackage[export]{adjustbox}
+
+% Cross-references (use \Cref{} instead of \ref{})
+\usepackage[nameinlink]{cleveref}
+\crefname{figure}{Hình}{Các hình}
+\Crefname{figure}{Hình}{Các hình}
+\crefname{table}{Bảng}{Các bảng}
+\Crefname{table}{Bảng}{Các bảng}
+\crefname{section}{Chương}{Các chương}
+\Crefname{section}{Chương}{Các chương}
+\crefname{subsection}{Mục}{Các mục}
+\Crefname{subsection}{Mục}{Các mục}
+\crefname{equation}{Công thức}{Các công thức}
+\Crefname{equation}{Công thức}{Các công thức}
+
+\setlength{\emergencystretch}{3em}
+
+% Graphics search paths
+\graphicspath{{graphics/}{figures/}}
+
+% --- Metadata ---
+\coursename{}
+\reporttype{Báo cáo Bài tập lớn}
+\title{Nền tảng lập trình cho phân tích và trực quan dữ liệu}
+\advisor{& TS. Lê Thành Sách &}
+\stuname{%
+  & Lê Đình Đức & 2310774 \\
+  & Nguyễn Văn Công Thành & 2313133 \\
+}
+
+\AtBeginDocument{\counterwithin{lstlisting}{section}}
+
+\begin{document}
+\coverpage%
+
+\section*{Thông tin nhóm thực hiện}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Nhóm thực hiện:} Group6 (Lớp CH01 -- Học kỳ 261, Năm học 2026--2027)
+  \item \textbf{Kho mã nguồn:} \href{https://github.com/dducsw/co5177-data-analytics-and-visualization-project}{\small\texttt{github.com/dducsw/co5177-data-analytics-and-visualization-project}}
+\end{itemize}
+
+\newcounter{memberrowno}
+\setcounter{memberrowno}{0}
+\begin{center}
+  \begin{tabularx}{\linewidth}{>{\stepcounter{memberrowno}\thememberrowno}c l c X c}
+    \toprule
+    \multicolumn{1}{c}{\textbf{STT}} & \textbf{Họ và tên} & \textbf{MSSV} & \textbf{Phạm vi đóng góp} & \textbf{Tỷ lệ} \\
+    \midrule
+    & Lê Đình Đức & 2310774 & Thực hiện dữ liệu Tabular, thu thập, EDA Text & 100\% \\
+    & Nguyễn Văn Công Thành & 2313133 & Thực hiện dữ liệu Ảnh, tiền xử lý và huấn luyện mô hình và thực nghiệm với Text & 100\% \\
+    \bottomrule
+  \end{tabularx}
+\end{center}
+\newpage
+
+\tableofcontents
+\newpage
+\listoffigures
+\newpage
+\listoftables
+\newpage
+\clearpage
+\input{chapters/01_introduction.tex}
+\clearpage
+\input{chapters/02_tabular.tex}
+\clearpage
+\input{chapters/03_text.tex}
+\clearpage
+\input{chapters/04_image.tex}
+\clearpage
+\input{chapters/05_conclusion.tex}
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{refs/references.bib}
+
+\end{document}

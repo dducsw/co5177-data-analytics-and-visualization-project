@@ -1,0 +1,42 @@
+\section{Kết luận \& Hướng phát triển}
+
+\begin{frame}{Bài học cốt lõi từ thực nghiệm trên 3 miền dữ liệu}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{\small 1. Chia tập theo cơ chế phát sinh rò rỉ}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{Tabular:} \textit{Temporal Split} phản ánh đúng trôi dạt thời gian và tránh \textit{look-ahead bias}.
+          \item \textbf{Text:} \textit{StratifiedGroupKFold} cô lập bản tin gần trùng; đối chứng thêm khi tách tác giả.
+          \item \textbf{Image:} Kiểm tra \textit{MD5} phát hiện ảnh trùng chéo tập và nhận diện cặp nhãn nhập nhằng.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{\small 2. Cân bằng đa mục tiêu khi triển khai}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{Hiệu năng vs Độ trễ:} \texttt{ResNet-18 FT} cân bằng hơn \texttt{ViT-B/16}; \texttt{Emb + LinearSVC} chạy CPU rất nhanh.
+          \item \textbf{Hiệu năng vs Công bằng:} Tách ngưỡng theo tuổi giảm chênh lệch FPR nhưng đánh đổi TPR và gặp \textit{proxy leakage}.
+          \item \textbf{Chẩn đoán lỗi:} Ablation, Margin và Grad-CAM chỉ rõ nguyên nhân sai ở vùng biên.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Hạn chế hiện tại \& Hướng mở rộng}
+  \footnotesize
+  \begin{table}
+    \centering
+    \begin{tabularx}{\linewidth}{l X X}
+      \toprule
+      \textbf{Miền} & \textbf{Hạn chế hiện tại} & \textbf{Hướng mở rộng} \\
+      \midrule
+      \textbf{Tabular} & Dữ liệu \texttt{Base.csv} sinh tổng hợp (CTGAN); ngưỡng cố định bị dịch FPR theo tháng. & Kiểm chứng trên \textit{Variant I--V}; hiệu chỉnh ngưỡng động định kỳ và kết hợp eKYC. \\[6pt]
+      \textbf{Text} & Thu thập từ 1 tòa soạn theo hạn mức cân bằng lớp (nguy cơ \textit{prior shift} thực tế). & Mở rộng đa nguồn báo chí; thử nghiệm \texttt{PhoBERT} và phân loại đa nhãn (\textit{multi-label}). \\[6pt]
+      \textbf{Image} & Lỗi tập trung ở cảnh quan đồng xuất hiện (\textit{glacier--mountain}, \textit{buildings--street}). & Ensemble CNN + ViT + CLIP (tận dụng 50,8\% sai số bổ trợ) hoặc gán nhãn đa chủ đề. \\
+      \bottomrule
+    \end{tabularx}
+  \end{table}
+\end{frame}

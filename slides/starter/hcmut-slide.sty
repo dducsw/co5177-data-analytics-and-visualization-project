@@ -1,0 +1,76 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{hcmut-slide}[2026/11/30 HCMUT Beamer Slide Theme for CO5177]
+
+% Theme & typography
+\usetheme{Madrid}
+\usefonttheme{structurebold}
+\usefonttheme[onlymath]{serif}
+
+% HCMUT brand color (#1E4E79)
+\definecolor{BKTemplate}{rgb}{0.11765, 0.30588, 0.47451}
+\usecolortheme[named=BKTemplate]{structure}
+\setbeamercolor{title}{fg=BKTemplate,bg=}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{navigation symbols}{}
+
+% Vietnamese & UTF-8 support
+\RequirePackage[utf8]{vntex,inputenc}
+\RequirePackage[T5]{fontenc}
+\RequirePackage[english,vietnamese]{babel}
+
+% Math & symbols
+\RequirePackage{amsmath,amssymb,amsfonts,mathtools,nicefrac,dsfont}
+\newcommand{\mathbi}[1]{\boldsymbol{#1}}
+
+% Tables & layout
+\RequirePackage{booktabs,array,multicol,multirow,tabularx,siunitx,colortbl}
+
+% Graphics & figures
+\RequirePackage{graphicx}
+\RequirePackage[export]{adjustbox}
+\RequirePackage{subcaption}
+\RequirePackage{tikz}
+\RequirePackage{url}
+
+% Graphics search paths
+\graphicspath{{images/}{figures/}}
+
+% Compact footnote size for citations/notes on slides
+\renewcommand{\footnotesize}{\tiny}
+
+% Highlight current section in TOC at the beginning of each section
+\AtBeginSection[]{%
+  \begin{frame}{Nội dung trình bày}
+    \tableofcontents[currentsection]
+  \end{frame}
+}
+
+% Helper: Title slide with HCMUT front background
+\newcommand{\makefrontpage}{%
+  \begingroup
+  \setbeamertemplate{background canvas}{%
+    \includegraphics[width=\paperwidth,height=\paperheight]{FrontBackground.pdf}%
+  }
+  \begin{frame}[plain]
+    \titlepage
+  \end{frame}
+  \endgroup
+  \setbeamertemplate{background canvas}{%
+    \includegraphics[width=\paperwidth,height=\paperheight]{Background.pdf}%
+  }
+}
+
+% Helper: Closing slide
+\newcommand{\makeendpage}[2]{%
+  \begingroup
+  \setbeamertemplate{footline}{}
+  \begin{frame}
+    \centering
+    \vspace{1cm}
+    {\Huge\textbf{CẢM ƠN THẦY VÀ CÁC BẠN ĐÃ LẮNG NGHE}}\\[0.4cm]
+    {\Large\textit{Q\&A -- Hỏi đáp \& Thảo luận}}\\[18pt]
+    #1\\[16pt]
+    \small\textbf{Liên hệ:} #2
+  \end{frame}
+  \endgroup
+}
