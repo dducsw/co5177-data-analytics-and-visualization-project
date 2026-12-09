@@ -104,7 +104,7 @@ Biến mục tiêu \texttt{fraud\_bool} (\Cref{fig:tab_imbalance}) chỉ ghi nh�
 \paragraph{b) Mất cân bằng nhân khẩu học kép (Demographic Imbalance):}
 Hiện tượng mất cân bằng kép xoay quanh thuộc tính độ tuổi diễn ra đồng thời trên hai khía cạnh đại diện và rủi ro nền:
 
-Về quy mô đại diện nhóm (Group Representation Imbalance), nhóm khách hàng trẻ tuổi ($\le 50$ tuổi) chiếm đại đa số tuyệt đối (khoảng 77\%--80\% tổng lượng đơn nộp), trong khi nhóm người lớn tuổi ($> 50$ tuổi) chỉ là nhóm thiểu số (chiếm khoảng 20\%--23\%).
+Về quy mô đại diện nhóm (Group Representation Imbalance), nhóm khách hàng trẻ tuổi ($< 50$ tuổi) chiếm đại đa số tuyệt đối (81,2\% lượng đơn trên tập huấn luyện và 86,9\% trên tập kiểm tra), trong khi nhóm người lớn tuổi ($\ge 50$ tuổi) chỉ là nhóm thiểu số (tương ứng 18,8\% và 13,1\%).
 
 Về chênh lệch tỷ lệ rủi ro nền (Prevalence Disparity), tỷ lệ gian lận nền ở nhóm người lớn tuổi cao gấp 2 đến 3 lần so với nhóm trẻ ($\sim 1,8\%$--$2,2\%$ so với $\sim 0,75\%$--$0,90\%$). Kẻ lừa đảo đánh cắp thông tin cá nhân có xu hướng tập trung mạo danh người cao tuổi vì nhóm này tích lũy điểm uy tín tín dụng tốt hơn và ít khả năng giám sát tài khoản ngân hàng số tức thời.
 
@@ -119,7 +119,7 @@ Bên cạnh sự mất cân bằng nhãn và thiên lệch nhân khẩu học, b
 Tỷ lệ gian lận không dừng (non-stationary) mà biến thiên liên tục: duy trì ở mức 0,88\%--1,18\% trong 6 tháng đầu (tháng 0--5), sau đó tăng lên 1,34\% ở tháng 6 và đạt đỉnh 1,47\% ở tháng 7 (tăng gần 70\% so với mức đáy). Sự gia tăng này phản ánh sự thay đổi về cường độ hoặc phương thức của các hồ sơ gian lận theo thời gian.
 
 \paragraph{b) Trôi dạt lưu lượng và phân phối đặc trưng (Data Distribution Shift):}
-Khối lượng hồ sơ nộp vào thay đổi đáng kể theo từng tháng, dao động từ 9,5\% (96.843 đơn ở tháng 7) đến 15,1\% (150.936 đơn ở tháng 3), đi kèm sự biến động của các đặc trưng hành vi và vận tốc theo thời gian.
+Khối lượng hồ sơ nộp vào thay đổi đáng kể theo từng tháng, dao động từ 9,68\% (96.843 đơn ở tháng 7) đến 15,1\% (150.936 đơn ở tháng 3), đi kèm sự biến động của các đặc trưng hành vi và vận tốc theo thời gian.
 
 \begin{figure}[H]
   \centering
@@ -199,7 +199,7 @@ Thuộc tính số dư nạp ban đầu dự kiến (\texttt{intended\_balcon\_a
 
 Thuộc tính thâm niên quan hệ ngân hàng trước đây (\texttt{bank\_months\_count}): Chiếm 25,10\% dòng thiếu, rủi ro tăng gấp 1,80 lần (1,54\% khi thiếu so với 0,85\% khi điền đủ). Khách hàng đã có lịch sử giao dịch ngân hàng trước đó thường có mức độ rủi ro thấp hơn so với nhóm hồ sơ chưa ghi nhận thâm niên.
 
-Ba cờ còn lại (\texttt{current\_address\_months\_count}, \texttt{session\_length\_in\_minutes}, \texttt{device\_distinct\_emails\_8w}) có tỷ lệ thiếu rất nhỏ (dưới 0,4\%) và mức tăng rủi ro trung tính, do đó việc lưu giữ cờ không gây nhiễu cho mô hình.
+Ba cờ còn lại có tỷ lệ thiếu rất nhỏ (dưới 0,4\%): \texttt{device\_distinct\_emails\_8w} (0,95 lần) và \texttt{session\_length\_in\_minutes} (0,84 lần) có mức chênh lệch rủi ro gần trung tính, riêng \texttt{current\_address\_months\_count} khi khuyết lại có tỷ lệ gian lận giảm mạnh xuống 0,30\% (tỷ số rủi ro 0,29 lần).
 
 Để bảo toàn thông tin này cho các mô hình học máy, quy trình xử lý được thực hiện qua hai bước: trước hết tạo 6 cột cờ nhị phân (hậu tố \texttt{\_flag}) nhận giá trị 1 nếu hồ sơ khuyết dữ liệu và 0 nếu có khai báo đủ, sau đó chuyển đổi toàn bộ các số âm quy ước về giá trị khuyết chuẩn của dữ liệu.
 
@@ -229,9 +229,9 @@ Khảo sát phân bố rủi ro theo các biến phân loại (\Cref{fig:tab_cat
 
 Về hệ điều hành thiết bị (\texttt{device\_os}), nhóm \texttt{windows} (chiếm 26,8\% lượng đơn) có tỷ lệ gian lận 2,30\% (gấp 2,23 lần mức nền), theo sau là \texttt{macintosh} (1,26\%), trong khi \texttt{linux} và \texttt{other} ở mức thấp hơn ($\sim 0,5\%$). Kết quả này gợi ý tỷ lệ rủi ro cao hơn ở các hồ sơ gửi từ môi trường Windows, có thể liên quan đến việc sử dụng máy ảo hoặc công cụ tự động hóa trên nền tảng này.
 
-Về phương thức thanh toán (\texttt{payment\_type}), nhóm \texttt{AC} ghi nhận rủi ro cao nhất (1,58\%), tiếp đến là \texttt{AB} (1,04\%) và \texttt{AD} (0,98\%), trong khi \texttt{AA} (0,56\%) và \texttt{AE} (0,48\%) thấp hơn rõ rệt.
+Về phương thức thanh toán (\texttt{payment\_type}), nhóm \texttt{AC} ghi nhận rủi ro cao nhất (1,58\%), tiếp đến là \texttt{AB} (1,04\%) và \texttt{AD} (0,98\%), trong khi \texttt{AA} (0,50\%) và \texttt{AE} (0,40\%) thấp hơn rõ rệt.
 
-Đáng chú ý nhất, tình trạng nơi ở (\texttt{housing\_status}) có sự chênh lệch lớn: nhóm mã hóa \texttt{BA} ghi nhận tỷ lệ gian lận 3,52\% (gấp 3,4 lần mức nền), cao hơn đáng kể so với các nhóm cư trú khác (\texttt{BB} 0,67\%, \texttt{BC} 0,59\%, \texttt{BD} 0,58\% và \texttt{BE} 0,32\%), trở thành thuộc tính phân hóa rủi ro mạnh nhất trong số các biến phân loại.
+Đáng chú ý nhất, tình trạng nơi ở (\texttt{housing\_status}) có sự chênh lệch lớn: nhóm mã hóa \texttt{BA} ghi nhận tỷ lệ gian lận 3,52\% (gấp 3,4 lần mức nền), cao hơn đáng kể so với các nhóm cư trú khác (\texttt{BD} 0,87\%, \texttt{BC} 0,59\%, \texttt{BB} 0,58\% và \texttt{BE} 0,32\%), trở thành thuộc tính phân hóa rủi ro mạnh nhất trong số các biến phân loại.
 
 \paragraph{b) Kênh giao dịch và các cờ định danh xác thực:}
 \begin{figure}[H]
@@ -261,7 +261,7 @@ Về xác thực điện thoại di động (\texttt{phone\_mobile\_valid}), h�
 
 Khảo sát phân nhóm nghề nghiệp và trạng thái phiên trên tập huấn luyện (\Cref{fig:tab_emp_session}) cho thấy:
 
-Tình trạng nghề nghiệp (\texttt{employment\_status}) ghi nhận mức phân hóa rủi ro hơn 12 lần giữa các nhóm: từ 2,34\% ở nhóm \texttt{CC}, 1,26\% ở \texttt{CG} và 1,13\% ở \texttt{CA}, giảm xuống 0,40\% ở \texttt{CD}, 0,21\% ở \texttt{CE} và 0,19\% ở nhóm \texttt{CF}.
+Tình trạng nghề nghiệp (\texttt{employment\_status}) ghi nhận mức phân hóa rủi ro hơn 12 lần giữa các nhóm: từ 2,34\% ở nhóm \texttt{CC}, 1,34\% ở \texttt{CG} và 1,13\% ở \texttt{CA}, giảm xuống 0,40\% ở \texttt{CD}, 0,21\% ở \texttt{CE} và 0,19\% ở nhóm \texttt{CF}.
 
 Về duy trì phiên đăng nhập (\texttt{keep\_alive\_session}), hồ sơ không kích hoạt duy trì phiên có tỷ lệ gian lận 1,58\%, cao gấp 2,6 lần so với nhóm có duy trì phiên (0,60\%). Người dùng thông thường có xu hướng giữ phiên đăng nhập để sử dụng tiếp, trong khi các phiên không duy trì trạng thái đăng nhập có thể phản ánh hành vi thao tác một lần hoặc tự động hóa.
 
@@ -278,11 +278,11 @@ Một giả thuyết phổ biến trong quản trị rủi ro ngân hàng là: t
 \begin{figure}[H]
   \centering
   \includegraphics[width=1.0\linewidth]{tabular/c42_f1.png}
-  \caption{Xu hướng tỷ lệ gian lận giảm dần đơn điệu theo 10 thập phân vị vận tốc (\texttt{velocity\_6h}) trên tập huấn luyện.}
+  \caption{Xu hướng tỷ lệ gian lận giảm dần theo 10 thập phân vị vận tốc (\texttt{velocity\_6h}) trên tập huấn luyện.}
   \label{fig:tab_velocity_decile}
 \end{figure}
 
-Để làm rõ hiện tượng này, nhóm phân tầng tập huấn luyện theo 10 thập phân vị (Deciles) của biến vận tốc (\Cref{fig:tab_velocity_decile}). Kết quả cho thấy tỷ lệ gian lận giảm đơn điệu từ 1,34\% ở nhóm D1 (vận tốc nộp đơn thấp nhất) xuống còn 0,70\% ở nhóm D10 (vận tốc cao nhất).
+Để làm rõ hiện tượng này, nhóm phân tầng tập huấn luyện theo 10 thập phân vị (Deciles) của biến vận tốc (\Cref{fig:tab_velocity_decile}). Kết quả cho thấy tỷ lệ gian lận có xu hướng giảm chung từ 1,34\% ở nhóm D1 (vận tốc nộp đơn thấp nhất) xuống còn 0,70\% ở nhóm D10 (vận tốc cao nhất), dù không giảm đơn điệu chặt ở đoạn giữa (nhích nhẹ từ 0,96\% ở D3 lên 1,07\% ở D4 và 1,08\% ở D5 trước khi giảm tiếp về D10).
 
 Xu hướng này có thể phản ánh thực tế rằng các đợt tăng lưu lượng lớn thường gắn với các chiến dịch tiếp thị hoặc cao điểm giao dịch thông thường, trong khi các hồ sơ gian lận có xu hướng rải đều theo thời gian hơn. Vì ngoại lai không đại diện cho lỗi đo lường hay hành vi gian lận tập trung, việc cắt tỉa ngoại lai sẽ làm mất tín hiệu phân lớp. Do đó, toàn bộ các giá trị cực trị (bao gồm cả 20 hồ sơ có vận tốc âm) đều được giữ lại nguyên vẹn trong dữ liệu.
 
@@ -321,7 +321,7 @@ Khi một thiết bị ghi nhận từ 2 email khác nhau nộp đơn trong vòn
 
 Về độ trễ nộp đơn (\texttt{days\_since\_request}, \Cref{fig:tab_velocity_corr}): Đa số hồ sơ (hơn 91\%) được hoàn tất trong ngày đầu tiên với tỷ lệ gian lận ở mức 1,01\%. Nhóm có độ trễ từ 1 đến 5 ngày ghi nhận tỷ lệ gian lận tăng lên 1,99\% (gần gấp đôi mức trung bình).
 
-Ngoài ra, thuộc tính ngày sinh trùng email (\texttt{date\_of\_birth\_distinct\_emails\_4w}) cho thấy nhóm ít email trùng ngày sinh nhất ($\le 5$ email) có rủi ro cao hơn (1,81\%), sau đó giảm dần về 0,61\% (tương quan âm nhẹ $r = -0,043$). Xu hướng này cho thấy một số hồ sơ rủi ro cao vẫn có độ phân tán ngày sinh lớn, không tập trung ở nhóm trùng lặp cao.
+Ngoài ra, thuộc tính ngày sinh trùng email (\texttt{date\_of\_birth\_distinct\_emails\_4w}) cho thấy nhóm ít email trùng ngày sinh nhất ($\le 5$ email) có rủi ro cao hơn (1,81\%), sau đó giảm dần về 0,61\%. Xu hướng này cho thấy một số hồ sơ rủi ro cao vẫn có độ phân tán ngày sinh lớn, không tập trung ở nhóm trùng lặp cao.
 
 \subsubsection{Đặc trưng tài chính và tương tác phi tuyến}
 \begin{figure}[H]
@@ -335,6 +335,8 @@ Ngoài ra, thuộc tính ngày sinh trùng email (\texttt{date\_of\_birth\_disti
 
 Trái lại, việc khách hàng đã sở hữu thẻ tín dụng khác cùng ngân hàng (\texttt{has\_other\_cards = 1}) đóng vai trò là yếu tố giảm rủi ro rõ rệt: tỷ lệ gian lận ở nhóm này chỉ có 0,41\%, thấp hơn gần 3 lần so với nhóm chưa có thẻ (1,20\%) do khách hàng hiện hữu đã trải qua các bước thẩm định trước đó.
 
+Từ phát hiện trên, nhóm đặt giả thuyết kiểm chứng liệu gian lận có tập trung ở những hồ sơ vừa có điểm rủi ro tín dụng nội bộ (\texttt{credit\_risk\_score}) bất thường, vừa tự đề xuất hạn mức (\texttt{proposed\_credit\_limit}) cao hay không. Để kiểm tra trực tiếp hiệu ứng kết hợp này, nhóm lập bản đồ nhiệt tỷ lệ gian lận theo tương tác hai chiều giữa hai thuộc tính trên tập huấn luyện (\Cref{fig:tab_interact_credit_limit}).
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.72\linewidth]{tabular/c52_f0.png}
@@ -342,7 +344,7 @@ Trái lại, việc khách hàng đã sở hữu thẻ tín dụng khác cùng n
   \label{fig:tab_interact_credit_limit}
 \end{figure}
 
-Đặc biệt, phân tích tương tác hai chiều phát hiện các cụm phi tuyến có rủi ro cao. Khi kết hợp điểm rủi ro tín dụng cao (\texttt{credit\_risk\_score > 300}) với hạn mức nộp đơn lớn trong khoảng $(1500, 2100]$ (\Cref{fig:tab_interact_credit_limit}), tỷ lệ gian lận đạt 19,62\% (82/418 hồ sơ, CI 95\% Wilson $[16,09\%; 23,69\%]$), cao gấp 19 lần mức nền. Khi kiểm chứng độc lập trên tập Validation tháng 6, ô tương tác này vẫn duy trì tỷ lệ rủi ro cao 16,05\% với hệ số tương quan hạng Spearman giữa hai tập đạt $\rho = 0,712$. Kết quả này cho thấy ngay cả các hồ sơ có điểm rủi ro tín dụng nội bộ cao (tốt) vẫn có tỷ lệ gian lận lớn khi đi kèm yêu cầu hạn mức tối đa, đòi hỏi không nên đánh giá điểm rủi ro một cách tách rời.
+Đặc biệt, phân tích tương tác hai chiều phát hiện các cụm phi tuyến có rủi ro cao. Khi kết hợp điểm rủi ro tín dụng cao (\texttt{credit\_risk\_score > 300}) với hạn mức nộp đơn lớn trong khoảng $(1500, 2100]$ (\Cref{fig:tab_interact_credit_limit}), tỷ lệ gian lận đạt 19,62\% (82/418 hồ sơ, CI 95\% Wilson $[16,09\%; 23,69\%]$), cao gấp 19 lần mức nền. Kết quả này cho thấy ngay cả các hồ sơ có điểm rủi ro tín dụng nội bộ cao (tốt) vẫn có tỷ lệ gian lận lớn khi đi kèm yêu cầu hạn mức tối đa, đòi hỏi không nên đánh giá điểm rủi ro một cách tách rời.
 
 \Cref{tab:tab_top_risk_clusters} và \Cref{tab:tab_risk_interaction_effect} tổng hợp thống kê chi tiết các phân khúc rủi ro cao nhất và cho thấy hiệu ứng tương tác phi tuyến vượt trội so với kỳ vọng cộng dồn độc lập:
 
@@ -383,6 +385,8 @@ Trái lại, việc khách hàng đã sở hữu thẻ tín dụng khác cùng n
   }
 \end{table}
 
+Bên cạnh cặp biến số tài chính, nhóm tiếp tục kiểm tra hiệu ứng tương tác giữa hai biến phân loại là tình trạng nơi ở (\texttt{housing\_status}) và hệ điều hành thiết bị (\texttt{device\_os}, vốn đã ghi nhận chênh lệch rủi ro ở nhóm \texttt{windows}) nhằm xác định các phân khúc rủi ro tập trung cao nhất (\Cref{fig:tab_interact_housing_os}).
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.72\linewidth]{tabular/c56_f0.png}
@@ -421,7 +425,7 @@ Tương tự, bản đồ nhiệt tương tác giữa nơi ở và thiết bị 
   \label{fig:tab_demo_age}
 \end{figure}
 
-Khảo sát biến nhân khẩu học nhạy cảm độ tuổi (\texttt{customer\_age}, \Cref{fig:tab_demo_age}) cho thấy tỷ lệ gian lận tăng đơn điệu theo tuổi: từ 0,33\% ở tuổi 10--20 lên 1,12\% ở tuổi 40 và chạm đỉnh 3,08\% ở tuổi 60 (gấp gần 10 lần nhóm trẻ nhất).
+Khảo sát biến nhân khẩu học nhạy cảm độ tuổi (\texttt{customer\_age}, \Cref{fig:tab_demo_age}) cho thấy tỷ lệ gian lận tăng đơn điệu theo tuổi: từ 0,33\% ở tuổi 10 (0,45\% ở tuổi 20) lên 1,12\% ở tuổi 40, đạt 3,08\% ở tuổi 60 và tiếp tục tăng ở các nhóm cao tuổi hơn (3,77\% ở tuổi 70; 4,94\% ở tuổi 80; 6,67\% ở tuổi 90).
 
 Theo giải thích nghiệp vụ từ bài báo gốc \cite{jesus2022turning}, những kẻ lừa đảo đánh cắp danh tính thường nhắm mục tiêu vào người cao tuổi do nhóm này tích lũy điểm uy tín tín dụng cao trong nhiều năm và ít theo dõi tài khoản trực tuyến tức thời.
 
@@ -480,7 +484,7 @@ Kết hợp 30 biến gốc còn lại (sau khi loại bỏ biến mục tiêu \
 Để ngăn chặn hoàn toàn nguy cơ rò rỉ thông tin từ Validation và Test vào tập huấn luyện, quy trình tiền xử lý được thiết kế chuyên biệt cho từng họ mô hình:
 
 \paragraph{a) Logistic Regression (Mô hình cơ sở):}
-Toàn bộ các bước được đóng gói trong một quy trình duy nhất của Scikit-learn. 36 biến số được đưa qua bước điền khuyết Simple Imputer bằng trung vị kết hợp các cờ \texttt{\_flag} và chuẩn hóa bằng Robust Scaler; 5 biến phân loại được mã hóa One-Hot qua One-Hot Encoder.
+Toàn bộ các bước được đóng gói trong một quy trình duy nhất của Scikit-learn. 37 biến số (bao gồm biến chỉ số tháng \texttt{month}) được đưa qua bước điền khuyết Simple Imputer bằng trung vị kết hợp các cờ \texttt{\_flag} và chuẩn hóa bằng Robust Scaler; 5 biến phân loại được mã hóa One-Hot qua One-Hot Encoder.
 
 Về mặt lý thuyết, Logistic Regression ước lượng xác suất hậu nghiệm thuộc lớp gian lận ($y = 1$) thông qua hàm sigmoid:
 \begin{equation}
@@ -503,7 +507,7 @@ Về mặt thuật toán, LightGBM tối ưu hóa chuỗi $M$ cây hồi quy quy
   \hat{y}_i^{(m)} = \hat{y}_i^{(m-1)} + \eta f_m(\mathbf{x}_i)
   \label{eq:lgb_additive}
 \end{equation}
-trong đó $\eta$ là tốc độ học (\texttt{learning\_rate = 0.05}). Tại mỗi vòng lặp $m$, hàm mất mát xấp xỉ bằng chuỗi Taylor bậc 2 quanh giá trị dự đoán hiện tại:
+trong đó $\eta$ là tốc độ học (\texttt{learning\_rate = 0.02}). Tại mỗi vòng lặp $m$, hàm mất mát xấp xỉ bằng chuỗi Taylor bậc 2 quanh giá trị dự đoán hiện tại:
 \begin{equation}
   \tilde{\mathcal{L}}^{(m)} \approx \sum_{i=1}^{N} \left[ g_i f_m(\mathbf{x}_i) + \frac{1}{2} h_i f_m^2(\mathbf{x}_i) \right] + \Omega(f_m)
   \label{eq:lgb_taylor}
@@ -516,7 +520,7 @@ với $g_i = \frac{\partial \mathcal{L}(y_i, \hat{y}_i^{(m-1)})}{\partial \hat{y
 
 Đối với các điểm dữ liệu khuyết (\texttt{NaN}), LightGBM tính toán độ lợi $\Delta \text{Gain}$ khi gán toàn bộ mẫu khuyết sang nhánh trái so với nhánh phải, và tự động chọn nhánh mang lại độ lợi giảm loss lớn nhất làm nhánh rẽ mặc định mà không cần điền giá trị nhân tạo.
 
-Siêu tham số được tham chiếu từ bài báo gốc \cite{jesus2022turning}: số lá tối đa \texttt{num\_leaves = 64}, tốc độ học \texttt{learning\_rate = 0.05}, tỷ lệ chọn mẫu cột \texttt{colsample\_bytree = 0.8}, mẫu dòng \texttt{subsample = 0.8}. Mô hình được huấn luyện kèm cơ chế dừng sớm (\textit{early stopping} sau 50 vòng lặp) dựa trên diện tích đường cong AUC của tập Validation (tháng 6).
+Siêu tham số chính của LightGBM được thiết lập với số cây tối đa \texttt{n\_estimators = 3000}, số lá tối đa \texttt{num\_leaves = 63}, tốc độ học \texttt{learning\_rate = 0.02}, số mẫu tối thiểu mỗi lá \texttt{min\_child\_samples = 100}, tỷ lệ chọn mẫu cột \texttt{colsample\_bytree = 0.6}, mẫu dòng \texttt{subsample = 0.8} và hệ số điều chuẩn \texttt{reg\_lambda = 1.0}. Mô hình được huấn luyện kèm cơ chế dừng sớm (\textit{early stopping} sau 200 vòng lặp) dựa trên diện tích đường cong AUC của tập Validation (tháng 6).
 
 Để triệt tiêu phương sai do kích thước tập Test tương đối nhỏ, kết quả dự đoán của LightGBM là trung bình cộng xác suất đầu ra từ 3 hạt giống ngẫu nhiên độc lập (số vòng lặp hội tụ tối ưu lần lượt là 438, 637 và 531 cây).
 
@@ -574,9 +578,9 @@ Vì tập Test chỉ chứa 1.428 trường hợp gian lận, sai số ngẫu nh
     \toprule
     \textbf{Chỉ số đánh giá} & \textbf{Logistic Regression} & \textbf{LightGBM} & \textbf{Chênh lệch (LGBM $-$ LR)} & \textbf{Ý nghĩa thống kê (95\%)} \\
     \midrule
-    TPR@FPR5\% (Xếp hạng) & 0,530 $[0,505;\; 0,557]$ & 0,580 $[0,554;\; 0,605]$ & \textbf{+0,050} $[+0,031;\; +0,068]$ & Có ý nghĩa ($p < 0,001$) \\
-    TPR@ngưỡng (Triển khai) & 0,451 $[0,425;\; 0,478]$ & 0,555 $[0,529;\; 0,582]$ & \textbf{+0,104} $[+0,085;\; +0,123]$ & Có ý nghĩa ($p < 0,001$) \\
-    ROC-AUC & 0,887 $[0,878;\; 0,895]$ & 0,899 $[0,891;\; 0,906]$ & \textbf{+0,012} $[+0,009;\; +0,015]$ & Có ý nghĩa ($p < 0,001$) \\
+    TPR@FPR5\% (Xếp hạng) & 0,530 $[0,505;\; 0,557]$ & 0,580 $[0,554;\; 0,605]$ & \textbf{+0,050} $[+0,031;\; +0,068]$ & Có ý nghĩa (CI 95\% $> 0$) \\
+    TPR@ngưỡng (Triển khai) & 0,451 $[0,425;\; 0,478]$ & 0,555 $[0,529;\; 0,582]$ & \textbf{+0,104} $[+0,085;\; +0,123]$ & Có ý nghĩa (CI 95\% $> 0$) \\
+    ROC-AUC & 0,887 $[0,878;\; 0,895]$ & 0,899 $[0,891;\; 0,906]$ & \textbf{+0,012} $[+0,009;\; +0,015]$ & Có ý nghĩa (CI 95\% $> 0$) \\
     \bottomrule
   \end{tabular}%
   }
@@ -589,11 +593,11 @@ Kết quả ở \Cref{tab:tab_bootstrap} khẳng định toàn bộ khoảng tin
 \begin{figure}[H]
   \centering
   \includegraphics[width=1.0\linewidth]{tabular/c84_f0.png}
-  \caption{Đường cong ROC (trái), Precision-Recall (giữa) và ma trận nhầm lẫn (phải) của Logistic Regression và LightGBM trên tập Test tháng 7.}
+  \caption{Đường cong ROC (trên-trái), Precision-Recall (trên-phải) và ma trận nhầm lẫn của Logistic Regression và LightGBM (hàng dưới) trên tập Test tháng 7.}
   \label{fig:tab_roc_cm}
 \end{figure}
 
-Phân tích ma trận nhầm lẫn (\Cref{fig:tab_roc_cm}, phải) tại ngưỡng vận hành đã đóng băng làm rõ sự khác biệt thực tế trong bài toán kiểm soát rủi ro ngân hàng:
+Phân tích ma trận nhầm lẫn (\Cref{fig:tab_roc_cm}, hàng dưới) tại ngưỡng vận hành đã đóng băng làm rõ sự khác biệt thực tế trong bài toán kiểm soát rủi ro ngân hàng:
 \begin{itemize}[leftmargin=*]
   \item \textbf{Khả năng phát hiện gian lận (True Positives):} Trên tổng số 1.428 ca gian lận thực tế ở tháng 7, LightGBM phát hiện thành công 793 ca (tương ứng $\text{TPR} = 55,53\%$), tăng thêm 149 ca so với mức 644 ca ($\text{TPR} = 45,10\%$) của Logistic Regression.
   \item \textbf{Kiểm soát số ca bỏ sót (False Negatives):} Số lượng hồ sơ gian lận bị bỏ sót giảm từ 784 hồ sơ (ở Logistic Regression) xuống còn 635 hồ sơ (ở LightGBM), giúp giảm 19,0\% số ca bỏ sót.
@@ -610,7 +614,7 @@ Phân tích ma trận nhầm lẫn (\Cref{fig:tab_roc_cm}, phải) tại ngưỡ
   \label{fig:tab_feat_imp}
 \end{figure}
 
-Kết quả thể hiện sự nhất quán giữa EDA và mô hình hóa. Các đặc trưng được đề xuất từ EDA đều lọt vào top 15 biến dẫn đầu: tỷ lệ hạn mức trên thu nhập (\texttt{limit\_per\_income}, xếp thứ 3, chiếm 7,61\% tổng Gain), tỷ lệ thâm niên nơi ở trên tuổi (\texttt{addr\_per\_age}, xếp thứ 8), cờ khuyết địa chỉ cũ (\texttt{prev\_address\_months\_count\_flag}, xếp thứ 11) và tỷ lệ thâm niên ngân hàng trên tuổi (\texttt{bank\_per\_age}, xếp thứ 15). Ba biến có đóng góp lớn nhất toàn hệ thống gồm tình trạng nơi ở (\texttt{housing\_status}, chiếm 17,99\% Gain), điểm rủi ro tín dụng (\texttt{credit\_risk\_score}, 8,73\%) và tỷ lệ hạn mức trên thu nhập (\texttt{limit\_per\_income}, 7,61\%).
+Quan sát \Cref{fig:tab_feat_imp} cho thấy toàn bộ 15 đặc trưng dẫn đầu đều là các biến gốc ban đầu (không có đặc trưng tạo mới từ EDA nào lọt vào Top 15). Ba biến có đóng góp lớn nhất toàn hệ thống gồm tình trạng nơi ở (\texttt{housing\_status}, chiếm khoảng 13,85\% Gain), hệ điều hành thiết bị (\texttt{device\_os}, khoảng 8,5\%) và điểm rủi ro tín dụng (\texttt{credit\_risk\_score}, khoảng 5,55\%), theo sau là độ tương đồng tên--email (\texttt{name\_email\_similarity}) và số tháng ở địa chỉ hiện tại (\texttt{current\_address\_months\_count}). Điều này cho thấy với khả năng xử lý trực tiếp giá trị khuyết (\texttt{NaN}) và học tương tác phi tuyến nhiều bậc của LightGBM, mô hình đã khai thác trực tiếp tín hiệu từ các biến gốc mà không phụ thuộc vào các biến tỷ lệ hay cờ khuyết tường minh.
 
 Về độ hiệu chỉnh xác suất (Probability Calibration): Do LightGBM được huấn luyện với hàm mất mát Cross-Entropy chuẩn trên phân phối nguyên bản (không cân bằng trọng số), xác suất đầu ra bảo toàn sát xác suất tiên nghiệm của dữ liệu, đạt điểm Brier score thấp trên tập Test là 0,01283 (cho phép dùng trực tiếp xác suất để ước lượng tổn thất tài chính kỳ vọng). Ngược lại, việc Logistic Regression sử dụng trọng số cân bằng lớp làm xác suất dự đoán bị phóng đại so với tần suất thực, khiến Brier score tăng lên 0,09944 và chỉ có giá trị xếp hạng tương đối.
 
@@ -630,7 +634,7 @@ lệch khá xa mốc công bằng lý tưởng là $1,0$, đồng nghĩa cứ 10
   \label{fig:tab_fairness_policy}
 \end{figure}
 
-Để giảm chênh lệch này, nhóm thử nghiệm chính sách ngưỡng riêng theo nhóm tuổi (Group-specific thresholding), định vị ngưỡng riêng biệt trên tập Validation sao cho cả hai nhóm đều đạt $\text{FPR} \le 5\%$. Kết quả trên tập Test (\Cref{fig:tab_fairness_policy}, phải) đưa tỷ lệ FPR về trạng thái gần cân bằng: 4,63\% ở nhóm lớn tuổi so với 4,56\% ở nhóm trẻ, đạt $\text{FPR ratio} = \mathbf{1,014}$. Tuy nhiên, can thiệp này buộc ngân hàng phải chấp nhận một đánh đổi vận hành (Fairness-Utility Trade-off): khả năng phát hiện gian lận ở nhóm $\ge 50$ tuổi giảm từ 71,29\% xuống 52,63\%, kéo TPR toàn cục giảm từ 55,53\% xuống 54,20\%.
+Để giảm chênh lệch này, nhóm thử nghiệm chính sách ngưỡng riêng theo nhóm tuổi (Group-specific thresholding), định vị ngưỡng riêng biệt trên tập Validation sao cho cả hai nhóm đều đạt $\text{FPR} \le 5\%$. Kết quả trên tập Test (\Cref{fig:tab_fairness_policy}, phải) đưa tỷ lệ FPR về trạng thái gần cân bằng: 4,63\% ở nhóm trẻ ($< 50$) so với 4,56\% ở nhóm lớn tuổi ($\ge 50$), đạt $\text{FPR ratio} = 4,628 / 4,564 = \mathbf{1,014}$. Tuy nhiên, can thiệp này buộc ngân hàng phải chấp nhận một đánh đổi vận hành (Fairness-Utility Trade-off): khả năng phát hiện gian lận ở nhóm $\ge 50$ tuổi giảm từ 71,29\% xuống 52,63\%, kéo TPR toàn cục giảm từ 55,53\% xuống 54,20\%.
 
 Nhóm tiến hành hai thực nghiệm phụ bổ sung nhằm làm rõ bản chất của sự thiên lệch:
 

@@ -80,7 +80,7 @@
                         <strong>Phần cứng:</strong> Tesla T4 GPU
                     </div>
                     <div class="pill pill-highlight">
-                        <strong>ViT-B/16 Test:</strong> 94,87% Acc · ResNet-18 FT: 93,90% (3,42 ms/ảnh)
+                        <strong>ViT-B/16 Test:</strong> 94,87% Acc · ResNet-18 FT: 93,83% (2,61 ms/ảnh)
                     </div>
                 </div>
 
@@ -143,22 +143,22 @@
                             <div class="kpi-card kpi-accent">
                                 <span class="kpi-label">ViT-B/16 (Fine-tune)</span>
                                 <span class="kpi-value">94,87%</span>
-                                <span class="kpi-sub">Macro-F1 94,98% · Latency 11,20 ms/ảnh</span>
+                                <span class="kpi-sub">Macro-F1 94,98% · Latency 10,84 ms/ảnh</span>
                             </div>
                             <div class="kpi-card">
                                 <span class="kpi-label">ResNet-18 (Fine-tune)</span>
-                                <span class="kpi-value">93,90%</span>
-                                <span class="kpi-sub">Cân bằng tối ưu: chỉ 3,42 ms/ảnh · 753 MB VRAM</span>
+                                <span class="kpi-value">93,83%</span>
+                                <span class="kpi-sub">Cân bằng tối ưu: chỉ 2,61 ms/ảnh · 779,5 MB VRAM</span>
                             </div>
                             <div class="kpi-card">
                                 <span class="kpi-label">CLIP ViT-B/32 (Zero-shot)</span>
                                 <span class="kpi-value">93,43%</span>
-                                <span class="kpi-sub">0 mẫu train · Sửa đúng 93/183 ca sai của ResNet-18</span>
+                                <span class="kpi-sub">0 mẫu train · Sửa đúng 95/185 ca sai của ResNet-18</span>
                             </div>
                             <div class="kpi-card">
-                                <span class="kpi-label">SimpleBaselineCNN</span>
-                                <span class="kpi-value">85,80%</span>
-                                <span class="kpi-sub">0,42M tham số · Nhanh nhất (1,76 ms/ảnh)</span>
+                                <span class="kpi-label">ResNet-18 (Scratch)</span>
+                                <span class="kpi-value">89,93%</span>
+                                <span class="kpi-sub">11,18M tham số · Nhanh nhất (1,56 ms/ảnh)</span>
                             </div>
                         </div>
                     </div>
@@ -251,7 +251,7 @@
                             <span class="card-badge">EDA &amp; Curves</span>
                         </div>
                         <p>
-                            Phép chiếu t-SNE trên đặc trưng màu RGB cho thấy <em>forest</em> tách biệt rõ, trong khi <em>mountain–glacier</em> và <em>buildings–street</em> chồng lấn nặng. Trên đường cong huấn luyện, các mô hình pretrained hội tụ ngay từ epoch đầu tiên (ResNet-18 FT đạt 94,06% Val Acc ở epoch 6; ViT-B/16 đạt đỉnh 94,59% ở epoch 5).
+                            Phép chiếu t-SNE trên đặc trưng màu RGB cho thấy <em>forest</em> tách biệt rõ, trong khi <em>mountain–glacier</em> và <em>buildings–street</em> chồng lấn nặng. Trên đường cong huấn luyện, các mô hình pretrained hội tụ ngay từ epoch đầu tiên (ResNet-18 FT đạt 94,11% Val Acc ở epoch 6; ViT-B/16 đạt đỉnh 94,59% ở epoch 5).
                         </p>
                         <div class="figure-grid">
                             <figure class="figure-card">
@@ -259,16 +259,48 @@
                                 <figcaption><strong>Phân bố 6 lớp:</strong> Số lượng mẫu đồng đều giữa các lớp (Train 2.191–2.512 ảnh; Test 437–553 ảnh).</figcaption>
                             </figure>
                             <figure class="figure-card">
+                                <img src="../../assets/figures/image/c14_f0.png" alt="Ảnh mẫu đại diện của 6 lớp cảnh quan" loading="lazy">
+                                <figcaption><strong>Ảnh mẫu 6 lớp cảnh quan:</strong> Minh họa trực quan đặc trưng thị giác của <em>buildings, forest, glacier, mountain, sea, street</em>.</figcaption>
+                            </figure>
+                            <figure class="figure-card">
+                                <img src="../../assets/figures/image/c17_f0.png" alt="Phân phối chiều cao các ảnh không chuẩn 150x150" loading="lazy">
+                                <figcaption><strong>Kích thước ảnh bất chuẩn:</strong> 48 ảnh Train (0,34%) và 7 ảnh Test (0,23%) có chiều cao từ 72–149 px cần chuẩn hóa kích thước.</figcaption>
+                            </figure>
+                            <figure class="figure-card">
+                                <img src="../../assets/figures/image/c20_f0.png" alt="Phân phối giá trị trung bình kênh màu RGB" loading="lazy">
+                                <figcaption><strong>Phân phối màu sắc RGB (2.500 mẫu):</strong> <em>forest</em> thiên xanh lá thấp sáng; <em>glacier</em> và <em>sea</em> nổi bật ở kênh xanh dương.</figcaption>
+                            </figure>
+                            <figure class="figure-card">
                                 <img src="../../assets/figures/image/c25_f0.png" alt="Trực quan hóa t-SNE đặc trưng màu RGB" loading="lazy">
                                 <figcaption><strong>t-SNE màu sắc (1.200 mẫu):</strong> Màu sắc phân tách tốt <em>forest</em> nhưng không đủ tách <em>mountain–glacier</em> và <em>buildings–street</em>.</figcaption>
                             </figure>
                             <figure class="figure-card">
-                                <img src="../../assets/figures/image/c48_f1.png" alt="Đường cong huấn luyện ResNet-18 Fine-tune" loading="lazy">
-                                <figcaption><strong>ResNet-18 Fine-tune (6 epochs):</strong> Đạt 91,26% Val Acc ở epoch 1 và 94,06% ở epoch 6 (~73 giây/epoch).</figcaption>
+                                <img src="../../assets/figures/image/c28_f0.png" alt="Các cặp ảnh dễ gây nhầm lẫn giữa các lớp biên" loading="lazy">
+                                <figcaption><strong>Mẫu dễ nhầm lẫn (EDA):</strong> Minh họa sự giao thoa thị giác tự nhiên giữa <em>glacier–mountain</em> và <em>buildings–street</em>.</figcaption>
+                            </figure>
+                            <figure class="figure-card figure-wide">
+                                <img src="../../assets/figures/image/c36_f0.png" alt="Minh họa ảnh sau Data Augmentation" loading="lazy">
+                                <figcaption><strong>Data Augmentation:</strong> Áp dụng <code>RandomResizedCrop</code>, lật ngang, <code>ColorJitter</code> và xoay nhẹ (không lật dọc để giữ đường chân trời).</figcaption>
                             </figure>
                             <figure class="figure-card">
-                                <img src="../../assets/figures/image/c48_f2.png" alt="Đường cong huấn luyện ViT-B/16 Fine-tune" loading="lazy">
-                                <figcaption><strong>ViT-B/16 Fine-tune (6 epochs):</strong> Đạt đỉnh 94,59% Val Acc ở epoch 5 nhưng tốn ~210 giây/epoch.</figcaption>
+                                <img src="../../assets/figures/image/c47_f0.png" alt="Đường cong huấn luyện SimpleBaselineCNN" loading="lazy">
+                                <figcaption><strong>SimpleBaselineCNN (10 epochs):</strong> Tăng từ 69,14% lên 86,37% Val Acc (~31 giây/epoch), chạm trần do thiếu kết nối tắt.</figcaption>
+                            </figure>
+                            <figure class="figure-card">
+                                <img src="../../assets/figures/image/c47_f1.png" alt="Đường cong huấn luyện ResNet-18 From Scratch" loading="lazy">
+                                <figcaption><strong>ResNet-18 Scratch (12 epochs):</strong> Khởi đầu 75,64% Val Acc và hội tụ mượt về 89,93% (Train Acc 91,45%).</figcaption>
+                            </figure>
+                            <figure class="figure-card">
+                                <img src="../../assets/figures/image/c50_f0.png" alt="Đường cong huấn luyện ResNet-18 Linear Probe" loading="lazy">
+                                <figcaption><strong>ResNet-18 Linear Probe (5 epochs):</strong> Đạt 87,70% ngay epoch 1 và bão hòa quanh 90,36% do backbone bị đóng băng.</figcaption>
+                            </figure>
+                            <figure class="figure-card">
+                                <img src="../../assets/figures/image/c50_f1.png" alt="Đường cong huấn luyện ResNet-18 Fine-tune" loading="lazy">
+                                <figcaption><strong>ResNet-18 Fine-tune (6 epochs):</strong> Đạt 91,36% Val Acc ở epoch 1 và 94,11% ở epoch 6 (~51 giây/epoch).</figcaption>
+                            </figure>
+                            <figure class="figure-card figure-wide">
+                                <img src="../../assets/figures/image/c50_f2.png" alt="Đường cong huấn luyện ViT-B/16 Fine-tune" loading="lazy">
+                                <figcaption><strong>ViT-B/16 Fine-tune (6 epochs):</strong> Đạt đỉnh 94,59% Val Acc ở epoch 5 (~205 giây/epoch, gấp ~4 lần ResNet-18 Fine-tune).</figcaption>
                             </figure>
                         </div>
                     </div>
@@ -298,9 +330,9 @@
                                         <td>ViT-B/16 (Fine-tune)</td>
                                         <td>Vision Transformer</td>
                                         <td class="num">14,18M</td>
-                                        <td class="num">1.262,8</td>
-                                        <td class="num">2.276,6</td>
-                                        <td class="num">11,20</td>
+                                        <td class="num">1.230,0</td>
+                                        <td class="num">2.276,7</td>
+                                        <td class="num">10,84</td>
                                         <td class="num">94,87</td>
                                         <td class="num">94,98</td>
                                     </tr>
@@ -308,19 +340,19 @@
                                         <td>ResNet-18 (Fine-tune)</td>
                                         <td>Partial Fine-tune</td>
                                         <td class="num">8,40M</td>
-                                        <td class="num">439,2</td>
-                                        <td class="num">753,4</td>
-                                        <td class="num">3,42</td>
-                                        <td class="num">93,90</td>
-                                        <td class="num">93,99</td>
+                                        <td class="num">305,5</td>
+                                        <td class="num">779,5</td>
+                                        <td class="num">2,61</td>
+                                        <td class="num">93,83</td>
+                                        <td class="num">93,93</td>
                                     </tr>
                                     <tr>
                                         <td>CLIP ViT-B/32 (Ensemble)</td>
                                         <td>Zero-shot VLM</td>
                                         <td class="num">0</td>
                                         <td class="num">0,0</td>
-                                        <td class="num">1.441,4</td>
-                                        <td class="num">5,17</td>
+                                        <td class="num">1.443,0</td>
+                                        <td class="num">4,98</td>
                                         <td class="num">93,43</td>
                                         <td class="num">93,58</td>
                                     </tr>
@@ -329,40 +361,40 @@
                                         <td>Zero-shot VLM</td>
                                         <td class="num">0</td>
                                         <td class="num">0,0</td>
-                                        <td class="num">1.441,4</td>
-                                        <td class="num">5,08</td>
+                                        <td class="num">1.443,0</td>
+                                        <td class="num">5,22</td>
                                         <td class="num">93,00</td>
                                         <td class="num">93,10</td>
-                                    </tr>
-                                    <tr>
-                                        <td>ResNet-18 (Linear Probe)</td>
-                                        <td>Frozen Backbone</td>
-                                        <td class="num">3.078</td>
-                                        <td class="num">391,7</td>
-                                        <td class="num">606,9</td>
-                                        <td class="num">3,00</td>
-                                        <td class="num">89,87</td>
-                                        <td class="num">90,02</td>
                                     </tr>
                                     <tr>
                                         <td>ResNet-18 (Scratch)</td>
                                         <td>From Scratch</td>
                                         <td class="num">11,18M</td>
-                                        <td class="num">577,9</td>
-                                        <td class="num">909,3</td>
-                                        <td class="num">2,02</td>
-                                        <td class="num">89,40</td>
-                                        <td class="num">89,50</td>
+                                        <td class="num">370,7</td>
+                                        <td class="num">910,1</td>
+                                        <td class="num">1,56</td>
+                                        <td class="num">89,93</td>
+                                        <td class="num">90,05</td>
+                                    </tr>
+                                    <tr>
+                                        <td>ResNet-18 (Linear Probe)</td>
+                                        <td>Frozen Backbone</td>
+                                        <td class="num">3.078</td>
+                                        <td class="num">252,4</td>
+                                        <td class="num">632,4</td>
+                                        <td class="num">2,61</td>
+                                        <td class="num">89,87</td>
+                                        <td class="num">90,02</td>
                                     </tr>
                                     <tr>
                                         <td>SimpleBaselineCNN</td>
                                         <td>From Scratch</td>
                                         <td class="num">0,42M</td>
-                                        <td class="num">458,3</td>
-                                        <td class="num">1.048,2</td>
-                                        <td class="num">1,76</td>
-                                        <td class="num">85,80</td>
-                                        <td class="num">85,87</td>
+                                        <td class="num">313,2</td>
+                                        <td class="num">1.047,8</td>
+                                        <td class="num">1,69</td>
+                                        <td class="num">85,73</td>
+                                        <td class="num">85,81</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -370,16 +402,24 @@
 
                         <div class="figure-grid">
                             <figure class="figure-card figure-wide">
-                                <img src="../../assets/figures/image/c53_f0.png" alt="Benchmark Accuracy và Inference Latency của 7 mô hình" loading="lazy">
-                                <figcaption><strong>Đánh đổi hiệu năng – tốc độ:</strong> ViT-B/16 đạt đỉnh 94,87% nhưng chậm gấp 3,27× và tốn VRAM gấp 3,02× so với ResNet-18 Fine-tune (93,90%).</figcaption>
+                                <img src="../../assets/figures/image/c59_f0.png" alt="Benchmark Accuracy và Inference Latency của 7 mô hình" loading="lazy">
+                                <figcaption><strong>Đánh đổi hiệu năng – tốc độ:</strong> ViT-B/16 đạt đỉnh 94,87% nhưng chậm gấp 4,15× và tốn VRAM gấp 2,92× so với ResNet-18 Fine-tune (93,83%).</figcaption>
                             </figure>
                             <figure class="figure-card figure-wide">
-                                <img src="../../assets/figures/image/c55_f0.png" alt="Ma trận nhầm lẫn chuẩn hóa của ResNet-18, ViT-B/16 và CLIP" loading="lazy">
-                                <figcaption><strong>Ma trận nhầm lẫn:</strong> Sai số tập trung ở <em>mountain ↔ glacier</em> (8,57% / 7,05%) và <em>street ↔ buildings</em> (6,19% / 5,49%); CLIP đoán đúng lại 93/183 ca sai của ResNet-18.</figcaption>
+                                <img src="../../assets/figures/image/c63_f0.png" alt="Ma trận nhầm lẫn chuẩn hóa của ResNet-18, ViT-B/16 và CLIP" loading="lazy">
+                                <figcaption><strong>Ma trận nhầm lẫn:</strong> Sai số tập trung ở <em>mountain ↔ glacier</em> (8,57% / 7,41%) và <em>street ↔ buildings</em> (6,19% / 5,49%); CLIP đoán đúng lại 95/185 ca sai của ResNet-18.</figcaption>
                             </figure>
                             <figure class="figure-card figure-wide">
-                                <img src="../../assets/figures/image/c60_f0.png" alt="Bản đồ nhiệt Grad-CAM trên 6 lớp" loading="lazy">
-                                <figcaption><strong>Grad-CAM (XAI):</strong> Mô hình định vị chính xác tán cây (<em>forest</em>), mặt biển (<em>sea</em>), mặt tiền công trình (<em>buildings</em>) và trục đường (<em>street</em>).</figcaption>
+                                <img src="../../assets/figures/image/c66_f0.png" alt="Các mẫu ảnh bị ResNet-18 Fine-tune dự đoán sai với độ tự tin cao nhất" loading="lazy">
+                                <figcaption><strong>Mẫu đoán sai tự tin cao:</strong> Nhiều ảnh chứa đồng thời hai đối tượng (núi phủ tuyết dày hoặc góc phố chụp cận mặt tiền công trình).</figcaption>
+                            </figure>
+                            <figure class="figure-card figure-wide">
+                                <img src="../../assets/figures/image/c69_f0.png" alt="Bản đồ nhiệt Grad-CAM trên 6 lớp" loading="lazy">
+                                <figcaption><strong>Grad-CAM trên mẫu đúng (XAI):</strong> Mô hình định vị chính xác tán cây (<em>forest</em>), mặt biển (<em>sea</em>), mặt tiền công trình (<em>buildings</em>) và trục đường (<em>street</em>).</figcaption>
+                            </figure>
+                            <figure class="figure-card figure-wide">
+                                <img src="../../assets/figures/image/c72_f0.png" alt="Phân tích cơ chế thất bại Grad-CAM Failure Mode trên 4 cặp lỗi phổ biến" loading="lazy">
+                                <figcaption><strong>Grad-CAM Failure Mode Analysis:</strong> Đối chiếu vùng kích hoạt lớp đoán sai, lớp đúng và bản đồ chênh lệch trên 4 cặp lỗi phổ biến nhất.</figcaption>
                             </figure>
                         </div>
                     </div>
